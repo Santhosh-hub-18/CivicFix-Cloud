@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,395 +9,425 @@
     <link rel="stylesheet" href="../css/report.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <style>
-        #locationPinPanel { margin-top: 16px; padding: 14px; border: 1px solid #d8e2de; border-radius: 8px; background: #f7faf9; }
-        #locationPinPanel[hidden] { display: none; }
-        #reportLocationMap { height: 320px; border-radius: 6px; z-index: 0; background: #e6eeeb; }
-        #locationPinInfo { font-size: 14px; line-height: 1.5; margin: 12px 0; color: #36534e; }
-        .location-pin-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
-        .location-pin-actions button { padding: 10px 14px; border: 1px solid #77968e; border-radius: 5px; background: #fff; color: #16463c; cursor: pointer; font: inherit; }
-        #locationPinConfirm { background: #008653; color: #fff; border-color: #008653; }
-        .location-pin-actions button:disabled { opacity: .55; cursor: not-allowed; }
+        #locationPinPanel {
+            margin-top: 16px;
+            padding: 14px;
+            border: 1px solid #d8e2de;
+            border-radius: 8px;
+            background: #f7faf9;
+        }
+
+        #locationPinPanel[hidden] {
+            display: none;
+        }
+
+        #reportLocationMap {
+            height: 320px;
+            border-radius: 6px;
+            z-index: 0;
+            background: #e6eeeb;
+        }
+
+        #locationPinInfo {
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 12px 0;
+            color: #36534e;
+        }
+
+        .location-pin-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .location-pin-actions button {
+            padding: 10px 14px;
+            border: 1px solid #77968e;
+            border-radius: 5px;
+            background: #fff;
+            color: #16463c;
+            cursor: pointer;
+            font: inherit;
+        }
+
+        #locationPinConfirm {
+            background: #008653;
+            color: #fff;
+            border-color: #008653;
+        }
+
+        .location-pin-actions button:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+        }
     </style>
 </head>
+
 <body class="report-page">
 
-<header class="header">
-    <div class="container navbar">
-        <a href="../index.html" class="logo">CivicFix<span>.</span></a>
-        <nav class="nav-links">
-            <a href="../index.html">Home</a>
-            <a href="explore.html">Explore</a>
-            <a href="report.html" class="report-active">Report issue</a>
-            <a href="track.html">Track issue</a>
-        </nav>
-        <a href="login.html" class="login-btn">Sign in</a>
-    </div>
-</header>
-
-<main class="report-container">
-
-    <section class="report-heading">
-        <div class="heading-copy">
-            <span>CITIZEN SERVICES</span>
-            <h1>Report an issue</h1>
+    <header class="header">
+        <div class="container navbar">
+            <a href="../index.html" class="logo">CivicFix<span>.</span></a>
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="explore.html">Explore</a>
+                <a href="report.html" class="report-active">Report issue</a>
+                <a href="track.html">Track issue</a>
+            </nav>
+            <a href="login.html" class="login-btn">Sign in</a>
         </div>
+    </header>
 
-        <svg class="city-skyline" viewBox="0 0 650 150"
-             aria-hidden="true">
-            <path d="M0 150 Q100 75 220 120 T450 100 T650 70 V150Z"
-                  fill="#BCE9D8"/>
-            <g fill="#8CD9BD">
-                <rect x="80" y="90" width="35" height="60"/>
-                <rect x="165" y="65" width="42" height="85"/>
-                <rect x="275" y="85" width="48" height="65"/>
-                <rect x="405" y="60" width="45" height="90"/>
-                <rect x="530" y="95" width="40" height="55"/>
-            </g>
-            <g fill="#009A68">
-                <rect x="120" y="75" width="30" height="75" rx="2"/>
-                <rect x="335" y="45" width="45" height="105" rx="2"/>
-                <rect x="347" y="33" width="20" height="20"/>
-                <rect x="465" y="85" width="35" height="65"/>
-            </g>
-            <g fill="#D9F7E9">
-                <rect x="129" y="86" width="7" height="9"/>
-                <rect x="129" y="104" width="7" height="9"/>
-                <rect x="346" y="58" width="8" height="9"/>
-                <rect x="362" y="58" width="8" height="9"/>
-                <rect x="346" y="78" width="8" height="9"/>
-                <rect x="362" y="78" width="8" height="9"/>
-                <rect x="346" y="98" width="8" height="9"/>
-                <rect x="362" y="98" width="8" height="9"/>
-            </g>
-            <g fill="#14B77D">
-                <circle cx="60" cy="120" r="22"/>
-                <circle cx="235" cy="113" r="29"/>
-                <circle cx="590" cy="112" r="28"/>
-                <circle cx="620" cy="120" r="22"/>
-            </g>
-            <g stroke="#008D60" stroke-width="4">
-                <path d="M60 120V150 M235 113V150 M590 112V150 M620 120V150"/>
-            </g>
-            <g fill="none" stroke="#53B69B" stroke-width="3">
-                <path d="M95 150V55 Q95 45 112 45"/>
-                <path d="M510 150V45 Q510 35 493 35"/>
-            </g>
-            <path d="M270 10 C244 10 239 37 270 70
-                     C301 37 296 10 270 10Z" fill="#009A68"/>
-            <circle cx="270" cy="30" r="9" fill="#E2FAF0"/>
-        </svg>
-    </section>
+    <main class="report-container">
 
-    <div class="report-layout">
-
-        <p style="margin-bottom:16px;">Academic demo: use fictional reports and do not upload sensitive personal information.</p>
-            <form id="reportForm" class="report-form" method="post">
-
-            <div class="report-stepper" aria-label="Reporting progress">
-                <div class="step-indicator active">
-                    <span class="step-circle">1</span>
-                    <span class="step-label">Issue details</span>
-                </div>
-                <div class="step-indicator">
-                    <span class="step-circle">2</span>
-                    <span class="step-label">Add photographs</span>
-                </div>
-                <div class="step-indicator">
-                    <span class="step-circle">3</span>
-                    <span class="step-label">Location</span>
-                </div>
-                <div class="step-indicator">
-                    <span class="step-circle">4</span>
-                    <span class="step-label">Submit</span>
-                </div>
+        <section class="report-heading">
+            <div class="heading-copy">
+                <span>CITIZEN SERVICES</span>
+                <h1>Report an issue</h1>
             </div>
 
-            <!-- STEP 1 -->
+            <svg class="city-skyline" viewBox="0 0 650 150" aria-hidden="true">
+                <path d="M0 150 Q100 75 220 120 T450 100 T650 70 V150Z" fill="#BCE9D8" />
+                <g fill="#8CD9BD">
+                    <rect x="80" y="90" width="35" height="60" />
+                    <rect x="165" y="65" width="42" height="85" />
+                    <rect x="275" y="85" width="48" height="65" />
+                    <rect x="405" y="60" width="45" height="90" />
+                    <rect x="530" y="95" width="40" height="55" />
+                </g>
+                <g fill="#009A68">
+                    <rect x="120" y="75" width="30" height="75" rx="2" />
+                    <rect x="335" y="45" width="45" height="105" rx="2" />
+                    <rect x="347" y="33" width="20" height="20" />
+                    <rect x="465" y="85" width="35" height="65" />
+                </g>
+                <g fill="#D9F7E9">
+                    <rect x="129" y="86" width="7" height="9" />
+                    <rect x="129" y="104" width="7" height="9" />
+                    <rect x="346" y="58" width="8" height="9" />
+                    <rect x="362" y="58" width="8" height="9" />
+                    <rect x="346" y="78" width="8" height="9" />
+                    <rect x="362" y="78" width="8" height="9" />
+                    <rect x="346" y="98" width="8" height="9" />
+                    <rect x="362" y="98" width="8" height="9" />
+                </g>
+                <g fill="#14B77D">
+                    <circle cx="60" cy="120" r="22" />
+                    <circle cx="235" cy="113" r="29" />
+                    <circle cx="590" cy="112" r="28" />
+                    <circle cx="620" cy="120" r="22" />
+                </g>
+                <g stroke="#008D60" stroke-width="4">
+                    <path d="M60 120V150 M235 113V150 M590 112V150 M620 120V150" />
+                </g>
+                <g fill="none" stroke="#53B69B" stroke-width="3">
+                    <path d="M95 150V55 Q95 45 112 45" />
+                    <path d="M510 150V45 Q510 35 493 35" />
+                </g>
+                <path d="M270 10 C244 10 239 37 270 70
+                     C301 37 296 10 270 10Z" fill="#009A68" />
+                <circle cx="270" cy="30" r="9" fill="#E2FAF0" />
+            </svg>
+        </section>
 
-            <section class="wizard-panel" data-step="0">
+        <p style="margin-bottom:16px;">Academic demo: use fictional reports and do not upload sensitive personal
+            information.</p>
 
-                <div class="form-group">
-                    <label for="issueCategory">Issue category <span>*</span></label>
-                    <select id="issueCategory" name="issueCategory" required>
-                        <option value="">Select a category</option>
-                        <option value="road">Road damage</option>
-                        <option value="streetlight">Streetlight issues</option>
-                        <option value="garbage">Garbage and sanitation</option>
-                        <option value="drainage">Drainage</option>
-                        <option value="water">Water leakage</option>
-                        <option value="footpath">Footpath damage</option>
-                        <option value="traffic">Traffic issues</option>
-                        <option value="other">Other</option>
-                    </select>
+        <div class="report-layout">
+
+            <form id="reportForm" class="report-form" method="post">
+
+                <div class="report-stepper" aria-label="Reporting progress">
+                    <div class="step-indicator active">
+                        <span class="step-circle">1</span>
+                        <span class="step-label">Issue details</span>
+                    </div>
+                    <div class="step-indicator">
+                        <span class="step-circle">2</span>
+                        <span class="step-label">Add photographs</span>
+                    </div>
+                    <div class="step-indicator">
+                        <span class="step-circle">3</span>
+                        <span class="step-label">Location</span>
+                    </div>
+                    <div class="step-indicator">
+                        <span class="step-circle">4</span>
+                        <span class="step-label">Submit</span>
+                    </div>
                 </div>
 
-                <div class="form-group">
-                    <label for="issueTitle">Issue title <span>*</span></label>
-                    <input type="text" id="issueTitle" name="issueTitle"
-                           maxlength="120"
-                           placeholder="e.g. Pothole on Main Road" required>
-                </div>
+                <!-- STEP 1 -->
 
-                <div class="form-group">
-                    <label for="description">Description <span>*</span></label>
-                    <textarea id="description" name="description"
-                              maxlength="1000"
-                              placeholder="Describe the issue in detail..."
-                              required></textarea>
-                    <small id="characterCount" class="character-count">
-                        0 / 1000 characters
-                    </small>
-                </div>
+                <section class="wizard-panel" data-step="0">
 
-                <div class="wizard-actions next-only">
-                    <button type="button" class="next-btn">
-                        Next <span>→</span>
-                    </button>
-                </div>
+                    <div class="form-group">
+                        <label for="issueCategory">Issue category <span>*</span></label>
+                        <select id="issueCategory" name="issueCategory" required>
+                            <option value="">Select a category</option>
+                            <option value="road">Road damage</option>
+                            <option value="streetlight">Streetlight issues</option>
+                            <option value="garbage">Garbage and sanitation</option>
+                            <option value="drainage">Drainage</option>
+                            <option value="water">Water leakage</option>
+                            <option value="footpath">Footpath damage</option>
+                            <option value="traffic">Traffic issues</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
 
-            </section>
+                    <div class="form-group">
+                        <label for="issueTitle">Issue title <span>*</span></label>
+                        <input type="text" id="issueTitle" name="issueTitle" maxlength="120"
+                            placeholder="e.g. Pothole on Main Road" required>
+                    </div>
 
-            <!-- STEP 2 -->
+                    <div class="form-group">
+                        <label for="description">Description <span>*</span></label>
+                        <textarea id="description" name="description" maxlength="1000"
+                            placeholder="Describe the issue in detail..." required></textarea>
+                        <small id="characterCount" class="character-count">
+                            0 / 1000 characters
+                        </small>
+                    </div>
 
-            <section class="wizard-panel" data-step="1" hidden>
+                    <div class="wizard-actions next-only">
+                        <button type="button" class="next-btn">
+                            Next <span>→</span>
+                        </button>
+                    </div>
 
-                <h2>Add photographs</h2>
+                </section>
 
-                <label for="issueImages" class="upload-area"
-                       id="uploadArea">
+                <!-- STEP 2 -->
 
-                    <svg width="40" height="40" viewBox="0 0 24 24"
-                         fill="none" stroke="currentColor"
-                         stroke-width="1.6" aria-hidden="true">
-                        <path d="M7 17H5a4 4 0 0 1-.5-8
+                <section class="wizard-panel" data-step="1" hidden>
+
+                    <h2>Add photographs</h2>
+
+                    <label for="issueImages" class="upload-area" id="uploadArea">
+
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.6" aria-hidden="true">
+                            <path d="M7 17H5a4 4 0 0 1-.5-8
                                  7 7 0 0 1 13-2
-                                 5 5 0 0 1 1 10H17"/>
-                        <path d="M12 21V10 M8 14l4-4 4 4"/>
-                    </svg>
+                                 5 5 0 0 1 1 10H17" />
+                            <path d="M12 21V10 M8 14l4-4 4 4" />
+                        </svg>
 
-                    <span>Click to upload photos</span>
+                        <span>Click to upload photos</span>
 
-                    <input type="file" id="issueImages"
-                           class="file-input"
-                           accept="image/jpeg,image/png"
-                           multiple>
+                        <input type="file" id="issueImages" class="file-input" accept="image/jpeg,image/png" multiple>
 
-                </label>
+                    </label>
 
-                <p id="uploadHint" class="upload-hint" hidden>
-                    Add up to 3 photographs (JPG or PNG).
-                    Maximum 5 MB each.
-                </p>
+                    <p id="uploadHint" class="upload-hint" hidden>
+                        Add up to 3 photographs (JPG or PNG).
+                        Maximum 5 MB each.
+                    </p>
 
-                <p id="uploadMessage" class="field-message"
-                   role="status"></p>
+                    <p id="uploadMessage" class="field-message" role="status"></p>
 
-                <div id="imagePreview" class="image-preview"></div>
+                    <div id="imagePreview" class="image-preview"></div>
 
-                <div class="wizard-actions">
-                    <button type="button" class="back-btn">← Back</button>
-                    <button type="button" class="next-btn">Next →</button>
-                </div>
+                    <div class="wizard-actions">
+                        <button type="button" class="back-btn">← Back</button>
+                        <button type="button" class="next-btn">Next →</button>
+                    </div>
 
-            </section>
+                </section>
 
-            <!-- STEP 3 -->
+                <!-- STEP 3 -->
 
-            <section class="wizard-panel" data-step="2" hidden>
+                <section class="wizard-panel" data-step="2" hidden>
 
-                <h2>Issue location</h2>
-
-                <div class="form-group">
-                    <label for="address">Address <span>*</span></label>
-                    <input type="text" id="address" name="address"
-                           placeholder="Enter street name or nearby landmark"
-                           required>
-                </div>
-
-                <div class="location-row">
+                    <h2>Issue location</h2>
 
                     <div class="form-group">
-                        <label for="city">City / Town <span>*</span></label>
-                        <input type="text" id="city" name="city"
-                               placeholder="Enter city or town" required>
+                        <label for="address">Address <span>*</span></label>
+                        <input type="text" id="address" name="address"
+                            placeholder="Enter street name or nearby landmark" required>
                     </div>
 
-                    <div class="form-group">
-                        <label for="pinCode">PIN code <span>*</span></label>
-                        <input type="text" id="pinCode" name="pinCode"
-                               inputmode="numeric" maxlength="6"
-                               pattern="[1-9][0-9]{5}"
-                               placeholder="Enter PIN code" required>
+                    <div class="location-row">
+
+                        <div class="form-group">
+                            <label for="city">City / Town <span>*</span></label>
+                            <input type="text" id="city" name="city" placeholder="Enter city or town" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pinCode">PIN code <span>*</span></label>
+                            <input type="text" id="pinCode" name="pinCode" inputmode="numeric" maxlength="6"
+                                pattern="[1-9][0-9]{5}" placeholder="Enter PIN code" required>
+                        </div>
+
                     </div>
 
-                </div>
-
-                <button type="button" id="locationBtn" class="location-btn">
-                    <svg width="19" height="19" viewBox="0 0 24 24"
-                         fill="none" stroke="currentColor"
-                         stroke-width="1.7" aria-hidden="true">
-                        <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/>
-                        <circle cx="12" cy="10" r="3"/>
-                    </svg>
-                    Use my current location
-                </button>
-
-                <div id="locationPinPanel" hidden>
-                    <p id="locationPinInfo" role="status">Click the map to mark the issue, or continue with a text address only.</p>
-                    <div id="reportLocationMap" aria-label="Select the complaint location"></div>
-                    <div class="location-pin-actions">
-                        <button type="button" id="locationPinLookup">Fill address from pin</button>
-                        <button type="button" id="locationPinConfirm">Confirm map pin</button>
-                        <button type="button" id="locationPinClear">Remove pin</button>
-                    </div>
-                </div>
-
-                <input type="hidden" id="latitude" name="latitude">
-                <input type="hidden" id="longitude" name="longitude">
-
-                <p id="locationMessage" class="field-message"
-                   role="status"></p>
-
-                <div class="wizard-actions">
-                    <button type="button" class="back-btn">← Back</button>
-                    <button type="button" class="next-btn">Next →</button>
-                </div>
-
-            </section>
-
-            <!-- STEP 4 -->
-
-            <section class="wizard-panel" data-step="3" hidden>
-
-                <h2>Review and submit</h2>
-
-                <div class="review-table">
-                    <div class="review-row">
-                        <span>Issue category</span>
-                        <p id="reviewCategory"></p>
-                    </div>
-                    <div class="review-row">
-                        <span>Issue title</span>
-                        <p id="reviewTitle"></p>
-                    </div>
-                    <div class="review-row">
-                        <span>Description</span>
-                        <p id="reviewDescription"></p>
-                    </div>
-                    <div class="review-row">
-                        <span>Photographs</span>
-                        <p id="reviewPhotos"></p>
-                    </div>
-                    <div class="review-row">
-                        <span>Location</span>
-                        <p id="reviewLocation"></p>
-                    </div>
-                </div>
-
-                <p id="formMessage" class="field-message"
-                   role="status"></p>
-
-                <div class="wizard-actions">
-                    <button type="button" class="back-btn">← Back</button>
-                    <button type="submit" class="submit-btn">
-                        Submit report →
+                    <button type="button" id="locationBtn" class="location-btn">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.7" aria-hidden="true">
+                            <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
+                            <circle cx="12" cy="10" r="3" />
+                        </svg>
+                        Use my current location
                     </button>
-                </div>
 
-            </section>
-
-        </form>
-
-        <!-- RIGHT SIDEBAR -->
-
-        <aside class="report-sidebar">
-
-            <details class="guidance-panel">
-
-                <summary>
-                    <svg width="23" height="23" viewBox="0 0 24 24"
-                         fill="none" stroke="currentColor"
-                         stroke-width="1.6" aria-hidden="true">
-                        <path d="M6 3h8l5 5v13H6Z"/>
-                        <path d="M14 3v6h5 M9 13h7 M9 17h7"/>
-                    </svg>
-                    <span>Reporting guidelines</span>
-                    <span class="chevron">⌄</span>
-                </summary>
-
-                <div class="guidance-content">
-                    <p>Describe the issue clearly.</p>
-                    <p>Upload relevant photographs.</p>
-                    <p>Provide an accurate issue location.</p>
-                    <p>Avoid including private personal information.</p>
-                </div>
-
-            </details>
-
-            <section class="process-panel">
-
-                <h2>
-                    <svg width="24" height="24" viewBox="0 0 24 24"
-                         fill="none" stroke="currentColor"
-                         stroke-width="1.6" aria-hidden="true">
-                        <path d="m12 3 10 5-10 5L2 8Z"/>
-                        <path d="m2 12 10 5 10-5 M2 16l10 5 10-5"/>
-                    </svg>
-                    What happens next?
-                </h2>
-
-                <div class="process-timeline">
-
-                    <div class="process-step">
-                        <span class="process-number">1</span>
-                        <div>
-                            <h3>Report submitted</h3>
-                            <p>Your issue is recorded in CivicFix.</p>
+                    <div id="locationPinPanel" hidden>
+                        <p id="locationPinInfo" role="status">Click the map to mark the issue, or continue with a text
+                            address only.</p>
+                        <div id="reportLocationMap" aria-label="Select the complaint location"></div>
+                        <div class="location-pin-actions">
+                            <button type="button" id="locationPinLookup">Fill address from pin</button>
+                            <button type="button" id="locationPinConfirm">Confirm map pin</button>
+                            <button type="button" id="locationPinClear">Remove pin</button>
                         </div>
                     </div>
 
-                    <div class="process-step">
-                        <span class="process-number">2</span>
-                        <div>
-                            <h3>Admin verification</h3>
-                            <p>We review and verify the report details.</p>
+                    <input type="hidden" id="latitude" name="latitude">
+                    <input type="hidden" id="longitude" name="longitude">
+
+                    <p id="locationMessage" class="field-message" role="status"></p>
+
+                    <div class="wizard-actions">
+                        <button type="button" class="back-btn">← Back</button>
+                        <button type="button" class="next-btn">Next →</button>
+                    </div>
+
+                </section>
+
+                <!-- STEP 4 -->
+
+                <section class="wizard-panel" data-step="3" hidden>
+
+                    <h2>Review and submit</h2>
+
+                    <div class="review-table">
+                        <div class="review-row">
+                            <span>Issue category</span>
+                            <p id="reviewCategory"></p>
+                        </div>
+                        <div class="review-row">
+                            <span>Issue title</span>
+                            <p id="reviewTitle"></p>
+                        </div>
+                        <div class="review-row">
+                            <span>Description</span>
+                            <p id="reviewDescription"></p>
+                        </div>
+                        <div class="review-row">
+                            <span>Photographs</span>
+                            <p id="reviewPhotos"></p>
+                        </div>
+                        <div class="review-row">
+                            <span>Location</span>
+                            <p id="reviewLocation"></p>
                         </div>
                     </div>
 
-                    <div class="process-step">
-                        <span class="process-number">3</span>
-                        <div>
-                            <h3>Department assignment</h3>
-                            <p>The issue is sent to the relevant department.</p>
-                        </div>
+                    <p id="formMessage" class="field-message" role="status"></p>
+
+                    <div class="wizard-actions">
+                        <button type="button" class="back-btn">← Back</button>
+                        <button type="submit" class="submit-btn">
+                            Submit report →
+                        </button>
                     </div>
 
-                    <div class="process-step">
-                        <span class="process-number">4</span>
-                        <div>
-                            <h3>Resolution &amp; update</h3>
-                            <p>The department addresses the issue and updates its status.</p>
-                        </div>
+                </section>
+
+            </form>
+
+            <!-- RIGHT SIDEBAR -->
+
+            <aside class="report-sidebar">
+
+                <details class="guidance-panel">
+
+                    <summary>
+                        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.6" aria-hidden="true">
+                            <path d="M6 3h8l5 5v13H6Z" />
+                            <path d="M14 3v6h5 M9 13h7 M9 17h7" />
+                        </svg>
+                        <span>Reporting guidelines</span>
+                        <span class="chevron">⌄</span>
+                    </summary>
+
+                    <div class="guidance-content">
+                        <p>Describe the issue clearly.</p>
+                        <p>Upload relevant photographs.</p>
+                        <p>Provide an accurate issue location.</p>
+                        <p>Avoid including private personal information.</p>
                     </div>
 
-                </div>
+                </details>
 
-            </section>
+                <section class="process-panel">
 
-        </aside>
+                    <h2>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.6" aria-hidden="true">
+                            <path d="m12 3 10 5-10 5L2 8Z" />
+                            <path d="m2 12 10 5 10-5 M2 16l10 5 10-5" />
+                        </svg>
+                        What happens next?
+                    </h2>
 
-    </div>
+                    <div class="process-timeline">
 
-</main>
+                        <div class="process-step">
+                            <span class="process-number">1</span>
+                            <div>
+                                <h3>Report submitted</h3>
+                                <p>Your issue is recorded in CivicFix.</p>
+                            </div>
+                        </div>
 
-<footer class="report-footer">
-    © 2026 CivicFix. An independent civic technology project.
-</footer>
+                        <div class="process-step">
+                            <span class="process-number">2</span>
+                            <div>
+                                <h3>Admin verification</h3>
+                                <p>We review and verify the report details.</p>
+                            </div>
+                        </div>
 
-<script src="../js/api.js"></script>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="../js/report.js"></script>
+                        <div class="process-step">
+                            <span class="process-number">3</span>
+                            <div>
+                                <h3>Department assignment</h3>
+                                <p>The issue is sent to the relevant department.</p>
+                            </div>
+                        </div>
 
-<script src="/js/navigation.js"></script>
+                        <div class="process-step">
+                            <span class="process-number">4</span>
+                            <div>
+                                <h3>Resolution &amp; update</h3>
+                                <p>The department addresses the issue and updates its status.</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <footer class="report-footer">
+        © 2026 CivicFix. An independent civic technology project.
+    </footer>
+
+    <script src="../js/api.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="../js/report.js"></script>
+
+    <script src="/js/navigation.js"></script>
 </body>
+
 </html>
