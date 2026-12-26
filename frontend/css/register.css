@@ -1,0 +1,721 @@
+
+/* Header */
+
+.back-home {
+    font-size: 15px;
+    color: #163D38;
+}
+
+.back-home:hover {
+    text-decoration: underline;
+}
+
+/* Main layout */
+
+.register-layout {
+    display: grid;
+    grid-template-columns: 35% 65%;
+    min-height: calc(100vh - 78px);
+}
+
+/* Left panel */
+
+.brand-panel {
+    display: flex;
+    flex-direction: column;
+    background-color: #EDF4F2;
+    min-width: 0;
+}
+
+.brand-intro {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 24px 16px;
+}
+
+.civic-illustration {
+    width: 200px;
+    max-width: 80%;
+    height: 44px;
+    color: #007E68;
+    margin-bottom: 12px;
+}
+
+.brand-tagline {
+    font-size: clamp(20px, 2.2vw, 32px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+    color: #163D38;
+}
+
+.brand-tagline span {
+    display: block;
+    color: #007E68;
+}
+
+.brand-line {
+    width: 36px;
+    height: 3px;
+    margin-top: 12px;
+    background-color: #007E68;
+}
+
+/* Photographs */
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 3px;
+    height: calc((100vh - 78px) * 0.60);
+    min-height: 240px;
+    overflow: hidden;
+}
+
+.photo-grid img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    display: block;
+}
+
+/* Registration panel */
+
+.register-panel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 32px 40px;
+    min-width: 0;
+}
+
+.register-content {
+    width: 100%;
+    max-width: 500px;
+}
+
+.register-content h1 {
+    font-size: 36px;
+    line-height: 1.2;
+    color: #52748A;
+    margin-bottom: 12px;
+}
+
+.register-description {
+    font-size: 16px;
+    color: #666666;
+    margin-bottom: 26px;
+}
+
+/* Form fields */
+
+.form-group {
+    margin-bottom: 16px;
+    min-width: 0;
+}
+
+.form-group label {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: #3D596C;
+    margin-bottom: 7px;
+}
+
+.form-group input {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 13px;
+    border: 1px solid #D1D5DB;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 15px;
+    color: #242424;
+    background-color: #FFFFFF;
+}
+
+.form-group input:focus {
+    outline: 2px solid #52748A;
+    outline-offset: 1px;
+}
+
+.optional {
+    font-size: 13px;
+    font-weight: 400;
+    color: #666666;
+}
+
+/* Password fields */
+
+.password-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 58px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: #52748A;
+    cursor: pointer;
+}
+
+.toggle-password:hover {
+    color: #3D596C;
+}
+
+.password-hint {
+    display: block;
+    margin-top: 5px;
+    font-size: 12px;
+    color: #666666;
+}
+
+/* Terms and privacy */
+
+.terms {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 14px;
+    color: #555555;
+    margin: 4px 0 18px;
+}
+
+.terms input {
+    margin-top: 5px;
+    accent-color: #52748A;
+    flex-shrink: 0;
+}
+
+.terms a,
+.signin-link a {
+    color: #52748A;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+/* Create account button */
+
+.register-btn {
+    width: 100%;
+    padding: 13px;
+    background-color: #52748A;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 4px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.register-btn:hover {
+    background-color: #3D596C;
+}
+
+/* Validation message */
+
+.form-message {
+    font-size: 14px;
+    color: #B42318;
+}
+
+.form-message:not(:empty) {
+    margin-bottom: 12px;
+}
+
+/* Existing account */
+
+.signin-link {
+    text-align: center;
+    font-size: 15px;
+    color: #666666;
+    border-top: 1px solid #D1D5DB;
+    padding-top: 20px;
+    margin-top: 22px;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 767px) {
+
+    .register-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .brand-intro {
+        display: none;
+    }
+
+    .photo-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+        height: 160px;
+        min-height: 0;
+    }
+
+    .register-panel {
+        padding: 28px 24px;
+    }
+
+    .register-content h1 {
+        font-size: 28px;
+    }
+
+    .register-description {
+        font-size: 15px;
+        margin-bottom: 22px;
+    }
+
+    .password-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .form-group input {
+        font-size: 16px;
+        min-height: 48px;
+    }
+
+    .back-home {
+        font-size: 13px;
+    }
+
+    .register-btn {
+        min-height: 48px;
+    }
+
+}
+
+/* Improved registration form spacing */
+
+.register-content h1 {
+    margin-bottom: 16px;
+}
+
+.register-description {
+    margin-bottom: 32px;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    margin-bottom: 10px;
+}
+
+.password-row {
+    gap: 18px;
+}
+
+.password-hint {
+    margin-top: 8px;
+}
+
+.terms {
+    margin-top: 10px;
+    margin-bottom: 24px;
+}
+
+.signin-link {
+    margin-top: 28px;
+    padding-top: 24px;
+}
+/* =========================================
+   Registration Right Panel - Refined Design
+   ========================================= */
+
+.register-layout .register-panel {
+    background-color: #F0F7F4;
+    background-image: url("../assets/images/login/register-background.svg");
+    background-size: cover;
+    background-position: center right;
+    background-repeat: no-repeat;
+    padding: 48px 60px;
+}
+
+.register-panel .register-content {
+    width: 100%;
+    max-width: 540px;
+    margin: auto;
+}
+
+/* Heading */
+
+.register-content h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: #3B5550;
+    letter-spacing: -0.8px;
+    line-height: 1.25;
+    padding-left: 16px;
+    border-left: 4px solid #76AD99;
+    margin: 0 0 14px;
+}
+
+.register-content .register-description {
+    color: #687C76;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 32px;
+}
+
+/* Form spacing */
+
+.register-content .form-group {
+    margin-bottom: 24px;
+}
+
+.register-content .form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #536A63;
+    margin-bottom: 9px;
+}
+
+.register-content .optional {
+    color: #748780;
+    font-weight: 400;
+    font-size: 12px;
+}
+
+/* Input fields */
+
+.register-content .form-group input {
+    width: 100%;
+    height: 49px;
+    padding: 12px 15px;
+    border: 1px solid #C6D8D0;
+    border-radius: 7px;
+    background-color: rgba(255, 255, 255, 0.96);
+    color: #344B43;
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.register-content .form-group input::placeholder {
+    color: #7B8C85;
+    font-size: 13px;
+}
+
+.register-content .form-group input:focus {
+    outline: none;
+    border-color: #6EA58F;
+    box-shadow: 0 0 0 3px rgba(110, 165, 143, 0.15);
+}
+
+/* Full name icon */
+
+.register-content #fullName {
+    padding-left: 44px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23758F84' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21v-2a8 8 0 0 1 16 0v2'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 14px center;
+}
+
+/* Email icon */
+
+.register-content #email {
+    padding-left: 44px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23758F84' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m3 7 9 6 9-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 14px center;
+}
+
+/* Mobile icon */
+
+.register-content #mobile {
+    padding-left: 44px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23758F84' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6' y='2' width='12' height='20' rx='2'/%3E%3Cpath d='M11 18h2'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 14px center;
+}
+
+/* Password fields */
+
+.register-content .password-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+}
+
+.register-content .password-wrapper {
+    position: relative;
+}
+
+.register-content #password,
+.register-content #confirmPassword {
+    padding-left: 38px;
+    padding-right: 58px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23758F84' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='10' width='16' height='11' rx='2'/%3E%3Cpath d='M8 10V6a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 12px center;
+}
+
+.register-content .toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #526F64;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.register-content .password-hint {
+    display: block;
+    color: #6B8177;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+/* Terms and privacy */
+
+.register-content .terms {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 5px;
+    margin-bottom: 24px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #52665E;
+}
+
+.register-content .terms input {
+    width: 16px;
+    height: 16px;
+    margin-top: 3px;
+    flex-shrink: 0;
+    accent-color: #52748A;
+}
+
+.register-content .terms a {
+    color: #356B5B;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Create account button */
+
+.register-content .register-btn {
+    width: 100%;
+    min-height: 50px;
+    border: none;
+    border-radius: 7px;
+    background-color: #52748A;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.register-content .register-btn:hover {
+    background-color: #3D596C;
+}
+
+.register-content .register-btn:focus-visible,
+.register-content .toggle-password:focus-visible {
+    outline: 2px solid #356B5B;
+    outline-offset: 3px;
+}
+
+/* Sign-in link */
+
+.register-content .signin-link {
+    text-align: center;
+    color: #60746B;
+    font-size: 14px;
+    margin-top: 24px;
+}
+
+.register-content .signin-link a {
+    color: #356B5B;
+    font-weight: 600;
+}
+
+/* Responsive adjustments */
+
+@media (max-width: 1100px) {
+
+    .register-layout .register-panel {
+        padding: 40px 30px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .register-layout .register-panel {
+        padding: 35px 24px;
+        background-position: right bottom;
+    }
+
+    .register-content h1 {
+        font-size: 29px;
+    }
+
+    .register-content .form-group {
+        margin-bottom: 22px;
+    }
+
+    .register-content .password-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .register-layout .register-panel {
+        padding: 28px 18px;
+    }
+
+    .register-content h1 {
+        font-size: 26px;
+    }
+
+}
+/* =========================================
+   Registration Form - Text Enhancement
+   ========================================= */
+
+/* Field labels */
+
+.register-content .form-group label {
+    color: #3B5550;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Input placeholder text */
+
+.register-content .form-group input::placeholder {
+    color: #52655F;
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 1;
+}
+
+/* User-entered text */
+
+.register-content .form-group input {
+    color: #344B43;
+    font-weight: 600;
+}
+
+/* Optional text */
+
+.register-content .optional {
+    color: #536A63;
+    font-weight: 500;
+}
+
+/* Registration description */
+
+.register-content .register-description {
+    color: #465E56;
+    font-weight: 500;
+}
+
+/* Password hint */
+
+.register-content .password-hint {
+    color: #465E56;
+    font-weight: 500;
+}
+
+/* Show and Hide password buttons */
+
+.register-content .toggle-password {
+    color: #3B5550;
+    font-weight: 700;
+}
+
+/* Terms and privacy text */
+
+.register-content .terms {
+    color: #3B5550;
+    font-weight: 500;
+}
+
+.register-content .terms a {
+    color: #245C4C;
+    font-weight: 700;
+}
+
+/* Already have an account */
+
+.register-content .signin-link {
+    color: #3B5550;
+    font-weight: 500;
+}
+
+.register-content .signin-link a {
+    color: #245C4C;
+    font-weight: 700;
+}
+/* Registration validation messages */
+
+.register-content .form-message.error {
+    color: #B42318;
+    font-weight: 600;
+}
+
+.register-content .form-message.success {
+    color: #006B3C;
+    font-weight: 600;
+}
+/* Final mobile readability improvement */
+
+@media (max-width: 768px) {
+
+    .register-panel {
+        background-image:
+            linear-gradient(
+                rgba(255, 255, 255, 0.35),
+                rgba(255, 255, 255, 0.35)
+            ),
+            url("../assets/images/login/register-background.svg");
+
+        background-size: cover;
+        background-position: center;
+    }
+
+    .register-panel .terms,
+    .register-panel .signin-link {
+        color: #163D38;
+        font-weight: 500;
+    }
+}

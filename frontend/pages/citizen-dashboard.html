@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Citizen Dashboard | CivicFix</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <link rel="stylesheet"
+          href="../css/citizen-dashboard.css">
+
+    <!-- Lucide icons -->
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js">
+    </script>
+
+</head>
+
+<body>
+
+    <!-- Dashboard header -->
+
+    <header class="dashboard-header">
+
+        <div class="header-left">
+
+            <button type="button"
+                    id="menuToggle"
+                    class="menu-toggle"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+
+                <i data-lucide="menu"></i>
+
+            </button>
+
+            <a href="../index.html" class="logo">
+                CivicFix<span>.</span>
+            </a>
+
+        </div>
+
+        <div class="header-right">
+
+            <button type="button"
+                    id="notificationBtn"
+                    class="notification-btn"
+                    aria-label="Notifications">
+
+                <i data-lucide="bell"></i>
+
+                <span id="notificationCount">2</span>
+
+            </button>
+
+            <button type="button"
+                    id="profileBtn"
+                    class="profile-btn">
+
+                <span class="profile-avatar">S</span>
+
+                <span id="headerUsername">
+                    Santhosh
+                </span>
+
+                <i data-lucide="chevron-down"></i>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar navigation -->
+
+        <aside class="dashboard-sidebar"
+               id="dashboardSidebar">
+
+            <div class="sidebar-heading">
+
+                CITIZEN PORTAL
+
+            </div>
+
+            <nav class="sidebar-nav"
+                 aria-label="Dashboard navigation">
+
+                <button type="button"
+                        class="sidebar-link active"
+                        data-section="overview">
+
+                    <i data-lucide="layout-dashboard"></i>
+
+                    Overview
+
+                </button>
+
+
+                <button type="button"
+                        class="sidebar-link"
+                        data-section="complaints">
+
+                    <i data-lucide="clipboard-list"></i>
+
+                    My complaints
+
+                </button>
+
+
+                <a href="report.html"
+                   class="sidebar-link">
+
+                    <i data-lucide="square-plus"></i>
+
+                    Report issue
+
+                </a>
+
+
+                <a href="explore.html"
+                   class="sidebar-link">
+
+                    <i data-lucide="map"></i>
+
+                    Explore issues
+
+                </a>
+
+
+                <button type="button"
+                        class="sidebar-link"
+                        data-section="notifications">
+
+                    <i data-lucide="bell"></i>
+
+                    Notifications
+
+                </button>
+
+
+                <button type="button"
+                        class="sidebar-link"
+                        data-section="profile">
+
+                    <i data-lucide="user-round"></i>
+
+                    My profile
+
+                </button>
+
+
+                <button type="button"
+                        class="sidebar-link"
+                        data-section="support">
+
+                    <i data-lucide="circle-help"></i>
+
+                    Help &amp; support
+
+                </button>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <button type="button"
+                        id="logoutBtn"
+                        class="sidebar-link">
+
+                    <i data-lucide="log-out"></i>
+
+                    Sign out
+
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- Main dashboard content -->
+
+        <main class="dashboard-main">
+
+            <!-- Overview section -->
+
+            <section id="overviewSection"
+                     class="dashboard-section">
+
+                <div class="welcome-header">
+
+                    <div>
+
+                        <span class="dashboard-label">
+                            CITIZEN DASHBOARD
+                        </span>
+
+                        <h1>
+                            Welcome,
+                            <span id="welcomeName">
+                                Santhosh
+                            </span>
+                        </h1>
+
+                        <p>
+                            Manage your complaints and
+                            follow their resolution progress.
+                        </p>
+
+                    </div>
+
+                    <a href="report.html"
+                       class="primary-btn">
+
+                        <i data-lucide="plus"></i>
+
+                        Report new issue
+
+                    </a>
+
+                </div>
+
+
+                <!-- Statistics cards -->
+
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+
+                        <div class="stat-heading">
+
+                            <p>Total complaints</p>
+
+                            <i data-lucide="clipboard-list"></i>
+
+                        </div>
+
+                        <h2 id="totalComplaints">0</h2>
+
+                        <span>All reported issues</span>
+
+                    </article>
+
+
+                    <article class="stat-card pending-card">
+
+                        <div class="stat-heading">
+
+                            <p>Pending</p>
+
+                            <i data-lucide="clock"></i>
+
+                        </div>
+
+                        <h2 id="pendingComplaints">0</h2>
+
+                        <span>Awaiting action</span>
+
+                    </article>
+
+
+                    <article class="stat-card progress-card">
+
+                        <div class="stat-heading">
+
+                            <p>In progress</p>
+
+                            <i data-lucide="loader"></i>
+
+                        </div>
+
+                        <h2 id="progressComplaints">0</h2>
+
+                        <span>Resolution underway</span>
+
+                    </article>
+
+
+                    <article class="stat-card resolved-card">
+
+                        <div class="stat-heading">
+
+                            <p>Resolved</p>
+
+                            <i data-lucide="circle-check"></i>
+
+                        </div>
+
+                        <h2 id="resolvedComplaints">0</h2>
+
+                        <span>Successfully completed</span>
+
+                    </article>
+
+                </div>
+
+
+                <!-- Analytics and recent activity -->
+
+                <div class="dashboard-content-grid">
+
+                    <article class="dashboard-panel">
+
+                        <div class="panel-heading">
+
+                            <h2>Complaint overview</h2>
+
+                            <p>
+                                Distribution by complaint status
+                            </p>
+
+                        </div>
+
+                        <div class="chart-container">
+
+                            <canvas id="complaintChart"
+                                    role="img"
+                                    aria-label="Complaint status distribution">
+                            </canvas>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="dashboard-panel">
+
+                        <div class="panel-heading">
+
+                            <h2>Recent activity</h2>
+
+                            <p>Latest complaint updates</p>
+
+                        </div>
+
+                        <div id="recentActivity"
+                             class="activity-list">
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- Recent complaints table -->
+
+                <article class="dashboard-panel">
+
+                    <div class="table-heading">
+
+                        <div>
+
+                            <h2>Recent complaints</h2>
+
+                            <p>
+                                Track your latest reported issues.
+                            </p>
+
+                        </div>
+
+                        <button type="button"
+                                id="viewAllComplaints"
+                                class="text-btn">
+
+                            View all
+
+                            <i data-lucide="arrow-right"></i>
+
+                        </button>
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table class="complaint-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th scope="col">Complaint ID</th>
+
+                                    <th scope="col">Issue</th>
+
+                                    <th scope="col">Reported date</th>
+
+                                    <th scope="col">Status</th>
+
+                                    <th scope="col">Action</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="recentComplaintsBody">
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- My complaints section -->
+
+            <section id="complaintsSection"
+                     class="dashboard-section"
+                     hidden>
+
+                <div class="section-heading">
+
+                    <h1>My complaints</h1>
+
+                    <p>
+                        View and manage your reported issues.
+                    </p>
+
+                </div>
+
+                <div class="dashboard-panel">
+
+                    <div class="complaint-filters">
+
+                        <input type="search"
+                               id="complaintSearch"
+                               aria-label="Search complaints"
+                               placeholder="Search complaints">
+
+                        <select id="complaintStatusFilter"
+                                aria-label="Filter complaint status">
+
+                            <option value="all">
+                                All statuses
+                            </option>
+
+                            <option value="pending">
+                                Pending
+                            </option>
+
+                            <option value="progress">
+                                In progress
+                            </option>
+
+                            <option value="resolved">
+                                Resolved
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table class="complaint-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th scope="col">Complaint ID</th>
+
+                                    <th scope="col">Issue</th>
+
+                                    <th scope="col">Reported date</th>
+
+                                    <th scope="col">Status</th>
+
+                                    <th scope="col">Action</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="allComplaintsBody">
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p id="noComplaints" hidden>
+                        No matching complaints found.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- Notifications section -->
+
+            <section id="notificationsSection"
+                     class="dashboard-section"
+                     hidden>
+
+                <div class="section-heading">
+
+                    <h1>Notifications</h1>
+
+                    <p>
+                        Stay informed about your complaints.
+                    </p>
+
+                </div>
+
+                <article class="dashboard-panel">
+
+                    <div class="table-heading">
+
+                        <h2>All notifications</h2>
+
+                        <button type="button"
+                                id="markAllRead"
+                                class="text-btn">
+
+                            Mark all as read
+
+                        </button>
+
+                    </div>
+
+                    <div id="notificationList"
+                         class="notification-list">
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- Profile section -->
+
+            
+<!-- Profile section -->
+
+<section id="profileSection"
+         class="dashboard-section"
+         hidden>
+
+    <div class="section-heading">
+        <h1>My profile</h1>
+        <p>Manage your personal information and account security.</p>
+    </div>
+
+    <!-- Profile identity -->
+
+    <article class="dashboard-panel profile-identity-panel">
+
+        <div class="profile-identity">
+
+            <div class="large-avatar">S</div>
+
+            <div class="profile-identity-text">
+                <h2 id="profileName">Santhosh</h2>
+                <p>Citizen account</p>
+
+                <div class="profile-photo-actions">
+
+                    <button type="button"
+                            id="changePhotoBtn"
+                            class="text-btn">
+                        <i data-lucide="camera"></i>
+                        Change photo
+                    </button>
+
+                    <button type="button"
+                            id="removePhotoBtn"
+                            class="text-btn"
+                            hidden>
+                        Remove
+                    </button>
+
+                </div>
+            </div>
+
+        </div>
+
+        <input type="file"
+               id="profilePhotoInput"
+               accept="image/jpeg,image/png,image/webp"
+               hidden>
+
+        <p class="profile-hint">
+            Profile photo uploads are not available yet.
+        </p>
+
+        <p id="photoMessage"
+           class="profile-message"
+           role="status"
+           hidden></p>
+
+    </article>
+
+
+    <!-- Personal information -->
+
+    <article class="dashboard-panel profile-personal-panel">
+
+        <div class="profile-panel-heading">
+
+            <h2>Personal information</h2>
+
+            <button type="button"
+                    id="editProfileBtn"
+                    class="profile-outline-btn">
+                <i data-lucide="pencil"></i>
+                Edit profile
+            </button>
+
+        </div>
+
+        <!-- Read-only information -->
+
+        <div id="profileView" class="profile-details">
+
+            <div>
+                <span>Full name</span>
+                <p id="profileFullName">Santhosh</p>
+            </div>
+
+            <div>
+                <span>Email address</span>
+                <p id="profileEmail">citizen@example.com</p>
+            </div>
+
+            <div>
+                <span>Mobile number</span>
+                <p id="profileMobile">Not provided</p>
+            </div>
+
+            <div>
+                <span>Account type</span>
+                <p>Citizen</p>
+            </div>
+
+            <div>
+                <span>Member since</span>
+                <p id="profileMemberSince">Not available</p>
+            </div>
+
+        </div>
+
+        <!-- Edit profile form -->
+
+        <form id="editProfileForm"
+              class="profile-form"
+              method="post"
+              hidden>
+
+            <div class="profile-form-grid">
+
+                <div class="profile-field">
+                    <label for="editFullName">Full name</label>
+
+                    <input type="text"
+                           id="editFullName"
+                           autocomplete="name"
+                           maxlength="80"
+                           required>
+                </div>
+
+                <div class="profile-field">
+                    <label for="editEmail">Email address</label>
+
+                    <input type="email"
+                           id="editEmail"
+                           readonly>
+
+                    <small>
+                        Email changes require verification.
+                    </small>
+                </div>
+
+                <div class="profile-field">
+                    <label for="editMobile">
+                        Mobile number (optional)
+                    </label>
+
+                    <input type="tel"
+                           id="editMobile"
+                           autocomplete="tel"
+                           maxlength="10"
+                           inputmode="numeric"
+                           placeholder="Enter 10-digit mobile number"
+                           pattern="[6-9][0-9]{9}">
+                </div>
+
+            </div>
+
+            <div class="profile-form-actions">
+
+                <button type="submit"
+                        class="primary-btn">
+                    Save changes
+                </button>
+
+                <button type="button"
+                        id="cancelProfileBtn"
+                        class="profile-outline-btn">
+                    Cancel
+                </button>
+
+            </div>
+
+        </form>
+
+        <p id="profileMessage"
+           class="profile-message"
+           role="status"
+           hidden></p>
+
+    </article>
+
+
+    <!-- Account security -->
+
+    <article class="dashboard-panel profile-security-panel">
+
+        <div class="profile-panel-heading">
+            <h2>Account security</h2>
+        </div>
+
+        <div class="profile-security-row">
+
+            <div class="profile-security-icon">
+                <i data-lucide="lock-keyhole"></i>
+            </div>
+
+            <div class="profile-security-text">
+                <h3>Password</h3>
+                <p>Manage your account password.</p>
+            </div>
+
+            <button type="button"
+                    id="changePasswordBtn"
+                    class="profile-outline-btn">
+                Change password
+            </button>
+
+        </div>
+
+        <form id="changePasswordForm"
+              class="profile-form"
+              method="post"
+              hidden>
+
+            <div class="profile-password-fields">
+
+                <div class="profile-field">
+
+                    <label for="currentPassword">
+                        Current password
+                    </label>
+
+                    <div class="profile-password-input">
+
+                        <input type="password"
+                               id="currentPassword"
+                               autocomplete="current-password"
+                               required>
+
+                        <button type="button"
+                                class="profile-password-toggle"
+                                data-target="currentPassword"
+                                aria-label="Show current password"
+                                aria-pressed="false">
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="profile-field">
+
+                    <label for="newProfilePassword">
+                        New password
+                    </label>
+
+                    <div class="profile-password-input">
+
+                        <input type="password"
+                               id="newProfilePassword"
+                               autocomplete="new-password"
+                               minlength="8"
+                               required>
+
+                        <button type="button"
+                                class="profile-password-toggle"
+                                data-target="newProfilePassword"
+                                aria-label="Show new password"
+                                aria-pressed="false">
+                            Show
+                        </button>
+
+                    </div>
+
+                    <ul class="profile-password-rules">
+                        <li id="profileRuleLength">
+                            At least 8 characters
+                        </li>
+                        <li id="profileRuleCase">
+                            Uppercase and lowercase letters
+                        </li>
+                        <li id="profileRuleNumber">
+                            At least one number
+                        </li>
+                        <li id="profileRuleSpecial">
+                            At least one special character
+                        </li>
+                    </ul>
+
+                </div>
+
+                <div class="profile-field">
+
+                    <label for="confirmProfilePassword">
+                        Confirm new password
+                    </label>
+
+                    <div class="profile-password-input">
+
+                        <input type="password"
+                               id="confirmProfilePassword"
+                               autocomplete="new-password"
+                               required>
+
+                        <button type="button"
+                                class="profile-password-toggle"
+                                data-target="confirmProfilePassword"
+                                aria-label="Show confirmation password"
+                                aria-pressed="false">
+                            Show
+                        </button>
+
+                    </div>
+
+                    <small id="profilePasswordMatch"
+                           aria-live="polite"></small>
+
+                </div>
+
+            </div>
+
+            <div class="profile-form-actions">
+
+                <button type="submit"
+                        id="savePasswordBtn"
+                        class="primary-btn"
+                        disabled>
+                    Update password
+                </button>
+
+                <button type="button"
+                        id="cancelPasswordBtn"
+                        class="profile-outline-btn">
+                    Cancel
+                </button>
+
+            </div>
+
+        </form>
+
+        <p id="passwordMessage"
+           class="profile-message"
+           role="status"
+           hidden></p>
+
+    </article>
+
+    <p class="demo-notice profile-demo-notice">
+        Profile details and password changes are saved to the account. Profile photo uploads are not available.
+    </p>
+
+</section>
+
+
+
+            <!-- Help and support section -->
+
+            <section id="supportSection"
+                     class="dashboard-section"
+                     hidden>
+
+                <div class="section-heading">
+
+                    <h1>Help &amp; support</h1>
+
+                    <p>
+                        Find answers to common questions.
+                    </p>
+
+                </div>
+
+                <article class="dashboard-panel faq-panel">
+
+                    <details>
+
+                        <summary>
+                            How do I report an issue?
+                        </summary>
+
+                        <p>
+                            Select Report issue, provide the
+                            required information and submit
+                            your complaint.
+                        </p>
+
+                    </details>
+
+
+                    <details>
+
+                        <summary>
+                            How can I track my complaint?
+                        </summary>
+
+                        <p>
+                            Open My complaints and select
+                            Track next to your complaint.
+                        </p>
+
+                    </details>
+
+
+                    <details>
+
+                        <summary>
+                            Who resolves reported issues?
+                        </summary>
+
+                        <p>
+                            In the CivicFix demonstration,
+                            verified complaints are assigned
+                            to the relevant simulated department.
+                        </p>
+
+                    </details>
+
+
+                    <details>
+
+                        <summary>
+                            Can I report multiple issues?
+                        </summary>
+
+                        <p>
+                            Yes. You can submit separate
+                            complaints for different
+                            infrastructure problems.
+                        </p>
+
+                    </details>
+
+                </article>
+
+            </section>
+
+
+            <footer class="dashboard-footer">
+
+                <p>
+                    &copy; 2026 CivicFix.
+                    An independent civic technology project.
+                </p>
+
+                <p>
+                    Academic project — connected to live project records.
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- Chart.js library -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js">
+    </script>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/session.js"></script>
+    <script src="../js/citizen-dashboard.js"></script>
+
+</body>
+
+</html>
+
+

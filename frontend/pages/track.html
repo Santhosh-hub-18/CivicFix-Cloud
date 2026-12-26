@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track an Issue | CivicFix</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/track.css">
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container navbar">
+
+            <a href="../index.html" class="logo">
+                CivicFix<span>.</span>
+            </a>
+
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="../index.html">Home</a>
+                <a href="explore.html">Explore</a>
+                <a href="report.html">Report issue</a>
+            </nav>
+
+            <a href="login.html" class="login-btn">Sign in</a>
+
+        </div>
+    </header>
+
+    <main class="track-container">
+
+        <div class="map-tracking-layout">
+
+            <!-- Left search panel -->
+
+            <section class="tracking-search-panel">
+
+                <div class="tracking-label">
+                    CITIZEN SERVICES
+                </div>
+
+                <div class="page-heading">
+
+                    <h1>Track your complaint</h1>
+
+                    <p>
+                        Find your reported issue and follow
+                        its progress towards resolution.
+                    </p>
+
+                </div>
+
+                <section class="search-panel">
+
+                    <form id="trackForm">
+
+                        <label for="complaintId">
+                            Complaint ID
+                        </label>
+
+                        <div class="search-row">
+
+                            <input type="text"
+                                   id="complaintId"
+                                   placeholder="Enter complaint ID"
+                                   maxlength="30"
+                                   autocomplete="off"
+                                   required>
+
+                            <button type="submit" class="track-btn">
+
+                                <svg width="19" height="19"
+                                     viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="2"
+                                     aria-hidden="true">
+
+                                    <circle cx="11" cy="11" r="7"/>
+                                    <path d="m16 16 5 5"/>
+
+                                </svg>
+
+                                Track issue
+
+                            </button>
+
+                        </div>
+
+                        <p class="search-hint">
+                            Enter the reference number provided
+                            after submitting your complaint.
+                        </p>
+
+                    </form>
+
+                    <p id="searchMessage"
+                       class="search-message"
+                       role="status"></p>
+                       
+
+                </section>
+
+                <div class="tracking-assistance">
+
+                    <h3>Forgot your complaint ID?</h3>
+
+                    <p>
+                        Sign in to access your complaint history.
+                    </p>
+
+                    <a href="login.html">
+                        Sign in to your account &rarr;
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- Right interactive map -->
+
+            <section class="tracking-map-panel">
+
+                <div class="map-header">
+
+                    <div>
+
+                        <h2>Issue location</h2>
+
+                        <p id="mapDescription">
+                            Search a complaint to view its location.
+                        </p>
+
+                    </div>
+
+                    <button type="button"
+                            id="currentLocationBtn"
+                            class="current-location-btn"
+                            title="Use my current location"
+                            aria-label="Use my current location">
+
+                        <svg width="22" height="22"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.7"
+                             aria-hidden="true">
+
+                            <circle cx="12" cy="12" r="7"/>
+                            <circle cx="12" cy="12" r="2"/>
+                            <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+
+                        </svg>
+
+                    </button>
+
+                </div>
+
+                <div id="complaintMap"></div>
+
+                <div class="map-footer">
+
+                    <span class="map-indicator"></span>
+
+                    <p id="mapStatus" role="status">
+                        Interactive location map
+                    </p>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <section id="emptyState" hidden></section>
+
+        <!-- Complaint results -->
+
+        <section id="trackingResult" hidden>
+
+            <div class="complaint-summary">
+
+                <div class="summary-top">
+
+                    <span id="resultId"
+                          class="complaint-id"></span>
+
+                    <span id="resultStatus"
+                          class="status-badge"></span>
+
+                </div>
+
+                <h2 id="resultTitle"></h2>
+
+                <p id="resultLocation"
+                   class="result-location"></p>
+
+                <div class="summary-grid">
+
+                    <div>
+                        <span>Category</span>
+                        <strong id="resultCategory"></strong>
+                    </div>
+
+                    <div>
+                        <span>Reported on</span>
+                        <strong id="resultDate"></strong>
+                    </div>
+
+                    <div>
+                        <span>Assigned department</span>
+                        <strong id="resultDepartment"></strong>
+                    </div>
+
+                    <div>
+                        <span>Priority</span>
+                        <strong id="resultPriority"></strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="tracking-layout">
+
+                <!-- Left panel -->
+
+                <div class="tracking-main">
+
+                    <section class="detail-panel">
+
+                        <h2>Complaint progress</h2>
+
+                        <div id="progressTimeline"
+                             class="timeline"></div>
+
+                    </section>
+
+                    <section class="detail-panel">
+
+                        <h2>Issue description</h2>
+
+                        <p id="resultDescription"></p>
+
+                    </section>
+
+                </div>
+
+                <!-- Right panel -->
+
+                <aside class="tracking-sidebar">
+
+                    <section class="detail-panel">
+
+                        <h2>Department details</h2>
+
+                        <p class="detail-label">
+                            Responsible department
+                        </p>
+
+                        <strong id="departmentName"></strong>
+
+                        <p class="detail-label">
+                            Estimated resolution
+                        </p>
+
+                        <strong id="estimatedDate"></strong>
+
+                    </section>
+
+                    <section class="detail-panel">
+
+                        <h2>Latest update</h2>
+
+                        <p id="updateDate"
+                           class="update-date"></p>
+
+                        <p id="latestUpdate"></p>
+
+                    </section>
+
+                    <section class="detail-panel" id="feedbackPanel" hidden>
+                        <h2>Resolution feedback</h2>
+                        <form id="feedbackForm">
+                            <label for="feedbackRating">Rating</label>
+                            <select id="feedbackRating" required style="display:block;width:100%;margin:8px 0;padding:10px;font:inherit">
+                                <option value="">Choose rating</option>
+                                <option value="5">5 — Excellent</option>
+                                <option value="4">4 — Good</option>
+                                <option value="3">3 — Satisfactory</option>
+                                <option value="2">2 — Poor</option>
+                                <option value="1">1 — Very poor</option>
+                            </select>
+                            <label for="feedbackComment">Comment (optional)</label>
+                            <textarea id="feedbackComment" maxlength="500" rows="4" style="display:block;width:100%;box-sizing:border-box;margin:8px 0;padding:10px;font:inherit"></textarea>
+                            <button type="submit" class="track-btn">Submit feedback</button>
+                        </form>
+                        <p id="feedbackMessage" role="status"></p>
+                    </section>
+                    <section class="detail-panel">
+                        <h2>Photographic evidence</h2>
+
+                        <div id="resultImages"
+                             class="result-images"></div>
+
+                    </section>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+        <p class="demo-notice">
+            Academic project — connected to live project records.
+        </p>
+        <button type="button"
+        id="scrollDetailsBtn"
+        class="scroll-details-btn"
+        aria-label="Scroll to complaint details"
+        hidden>
+
+    <span class="scroll-arrow">
+
+        <svg width="26" height="26"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+
+            <path d="M12 4v16"/>
+            <path d="m5 13 7 7 7-7"/>
+
+        </svg>
+
+    </span>
+
+    <span class="scroll-label">View details</span>
+
+</button>
+
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/complaint-data.js"></script>
+    <script src="../js/track.js"></script>
+
+<script src="/js/navigation.js"></script>
+</body>
+</html>

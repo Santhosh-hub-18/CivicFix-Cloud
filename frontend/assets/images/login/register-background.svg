@@ -1,0 +1,234 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="1000"
+     viewBox="0 0 1200 1000"
+     preserveAspectRatio="xMidYMid slice">
+
+    <defs>
+        <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#EAF8F4"/>
+            <stop offset="55%" stop-color="#CDEDE3"/>
+            <stop offset="100%" stop-color="#85CEB9"/>
+        </linearGradient>
+
+        <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".95"/>
+            <stop offset="35%" stop-color="#FFFFFF" stop-opacity=".25"/>
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+        </linearGradient>
+
+        <pattern id="cityMap"
+                 width="260" height="240"
+                 patternUnits="userSpaceOnUse"
+                 patternTransform="rotate(-18)">
+
+            <rect width="260" height="240" fill="#A8DECF"/>
+
+            <g fill="#94D4C2" opacity=".75">
+                <rect x="15" y="15" width="75" height="70" rx="5"/>
+                <rect x="110" y="15" width="130" height="70" rx="5"/>
+                <rect x="15" y="105" width="75" height="115" rx="5"/>
+                <rect x="110" y="105" width="130" height="48" rx="5"/>
+                <rect x="110" y="170" width="130" height="50" rx="5"/>
+            </g>
+
+            <g fill="none" stroke="#FFFFFF" stroke-linecap="round">
+                <path d="M0 95 H260" stroke-width="12"/>
+                <path d="M100 0 V240" stroke-width="10"/>
+                <path d="M0 0 H260" stroke-width="9"/>
+                <path d="M0 240 H260" stroke-width="9"/>
+                <path d="M0 0 V240" stroke-width="8"/>
+                <path d="M100 162 H260" stroke-width="7"/>
+                <path d="M175 0 V95" stroke-width="6"/>
+            </g>
+
+        </pattern>
+    </defs>
+
+    <!-- Main background -->
+
+    <rect width="1200" height="1000"
+          fill="url(#background)"/>
+
+    <!-- City map -->
+
+    <rect x="300" y="0"
+          width="900" height="780"
+          fill="url(#cityMap)"
+          opacity=".85"/>
+
+    <!-- Main roads -->
+
+    <g fill="none"
+       stroke="#FFFFFF"
+       stroke-linecap="round">
+
+        <path d="M580 -50 Q730 180 930 280 T1250 530"
+              stroke-width="18"
+              opacity=".90"/>
+
+        <path d="M1250 80 Q980 240 880 450 T650 750"
+              stroke-width="14"
+              opacity=".85"/>
+
+        <path d="M480 420 Q750 340 1200 600"
+              stroke-width="10"
+              opacity=".75"/>
+
+    </g>
+
+    <!-- Location pin -->
+
+    <g transform="translate(1030 185)" opacity="1">
+
+        <ellipse cx="0" cy="44" rx="22" ry="7"
+                 fill="#007D65"
+                 opacity=".25"/>
+
+        <path d="M0 40
+                 C-9 25 -28 7 -28 -12
+                 A28 28 0 1 1 28 -12
+                 C28 7 9 25 0 40Z"
+              fill="#008C70"/>
+
+        <circle cx="0" cy="-12"
+                r="11"
+                fill="#F3FAF7"/>
+
+    </g>
+
+    <!-- Landscape curves -->
+
+    <path d="M0 920
+             C300 760 550 950 800 790
+             S1100 730 1200 770
+             V1000 H0Z"
+          fill="#B9E4D6"/>
+
+    <path d="M0 970
+             C350 840 600 1000 850 870
+             S1100 820 1200 850
+             V1000 H0Z"
+          fill="#80C9B4"/>
+
+    <!-- City skyline -->
+
+    <g fill="#409F86" opacity=".80">
+
+        <rect x="770" y="770"
+              width="55" height="130" rx="2"/>
+
+        <rect x="835" y="725"
+              width="65" height="175" rx="2"/>
+
+        <rect x="910" y="790"
+              width="45" height="110" rx="2"/>
+
+        <rect x="965" y="690"
+              width="75" height="210" rx="2"/>
+
+        <rect x="1050" y="750"
+              width="55" height="150" rx="2"/>
+
+        <rect x="1115" y="710"
+              width="65" height="190" rx="2"/>
+
+    </g>
+
+    <!-- Building windows -->
+
+    <g fill="#EDF7F2" opacity=".90">
+
+        <rect x="850" y="745" width="12" height="18"/>
+        <rect x="875" y="745" width="12" height="18"/>
+
+        <rect x="850" y="780" width="12" height="18"/>
+        <rect x="875" y="780" width="12" height="18"/>
+
+        <rect x="980" y="715" width="15" height="20"/>
+        <rect x="1010" y="715" width="15" height="20"/>
+
+        <rect x="980" y="755" width="15" height="20"/>
+        <rect x="1010" y="755" width="15" height="20"/>
+
+        <rect x="980" y="795" width="15" height="20"/>
+        <rect x="1010" y="795" width="15" height="20"/>
+
+        <rect x="1130" y="735" width="13" height="18"/>
+        <rect x="1155" y="735" width="13" height="18"/>
+
+        <rect x="1130" y="770" width="13" height="18"/>
+        <rect x="1155" y="770" width="13" height="18"/>
+
+    </g>
+
+    <!-- Streetlight -->
+
+    <g fill="none"
+       stroke="#168D72"
+       stroke-width="6"
+       stroke-linecap="round">
+
+        <path d="M935 940 V805 Q935 775 965 775 H980"/>
+
+    </g>
+
+    <rect x="968" y="771"
+          width="25" height="9"
+          rx="4"
+          fill="#168D72"/>
+
+    <!-- Trees -->
+
+    <g opacity=".95">
+
+        <rect x="1080" y="865"
+              width="8" height="80"
+              rx="3"
+              fill="#387D69"/>
+
+        <circle cx="1084" cy="850"
+                r="33"
+                fill="#299D7F"/>
+
+        <circle cx="1065" cy="875"
+                r="24"
+                fill="#299D7F"/>
+
+        <circle cx="1103" cy="875"
+                r="24"
+                fill="#299D7F"/>
+
+        <rect x="1150" y="880"
+              width="7" height="70"
+              rx="3"
+              fill="#387D69"/>
+
+        <circle cx="1153" cy="865"
+                r="30"
+                fill="#49AE91"/>
+
+        <circle cx="1135" cy="885"
+                r="20"
+                fill="#49AE91"/>
+
+        <circle cx="1170" cy="885"
+                r="20"
+                fill="#49AE91"/>
+
+    </g>
+
+    <!-- Foreground -->
+
+    <path d="M0 1000
+             C400 900 650 1020 900 945
+             Q1050 900 1200 930
+             V1000Z"
+          fill="#53B49A"
+          opacity=".85"/>
+
+    <!-- White gradient for form readability -->
+
+    <rect width="1200" height="1000"
+          fill="url(#fade)"/>
+
+</svg>

@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" fill="none">
+
+    <defs>
+        <linearGradient id="buildingGradient" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#A9CEB7"/>
+            <stop offset="100%" stop-color="#D4E9DA"/>
+        </linearGradient>
+
+        <linearGradient id="foregroundGradient" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#76AE90"/>
+            <stop offset="100%" stop-color="#B3D6C0"/>
+        </linearGradient>
+
+        <pattern id="windows" width="19" height="24" patternUnits="userSpaceOnUse">
+            <rect x="5" y="5" width="7" height="11" rx="1" fill="#F0F8F2" opacity="0.8"/>
+        </pattern>
+    </defs>
+
+    <!-- Sun -->
+
+    <circle cx="520" cy="92" r="72" fill="#F0F7EE" opacity="0.85"/>
+
+    <!-- Clouds -->
+
+    <g fill="#F4FAF5" opacity="0.8">
+        <path d="M112 67 C112 55 126 50 137 56 C143 38 171 38 180 57 C198 51 212 63 212 74 H112Z"/>
+        <path d="M553 45 C560 31 576 30 586 40 C600 24 623 31 629 47 C643 44 653 53 653 62 H553Z"/>
+    </g>
+
+    <!-- Background buildings -->
+
+    <g fill="#C7E0D0">
+        <rect x="30" y="190" width="52" height="100"/>
+        <rect x="85" y="155" width="46" height="135"/>
+        <rect x="135" y="205" width="45" height="85"/>
+        <rect x="182" y="128" width="62" height="162"/>
+        <rect x="248" y="175" width="45" height="115"/>
+        <rect x="302" y="105" width="65" height="185"/>
+        <rect x="372" y="165" width="48" height="125"/>
+        <rect x="425" y="135" width="70" height="155"/>
+        <rect x="501" y="185" width="48" height="105"/>
+        <rect x="553" y="110" width="62" height="180"/>
+        <rect x="620" y="165" width="55" height="125"/>
+        <rect x="679" y="205" width="41" height="85"/>
+    </g>
+
+    <!-- Left apartment -->
+
+    <rect x="100" y="145" width="91" height="145" rx="2" fill="url(#buildingGradient)"/>
+
+    <rect x="110" y="157" width="71" height="125" fill="url(#windows)"/>
+
+    <rect x="94" y="140" width="103" height="7" rx="2" fill="#8FBFA2"/>
+
+    <!-- Office tower -->
+
+    <rect x="223" y="79" width="88" height="211" rx="3" fill="url(#foregroundGradient)"/>
+
+    <rect x="233" y="91" width="68" height="192" fill="url(#windows)"/>
+
+    <rect x="243" y="64" width="48" height="17" fill="#8BBCA0"/>
+
+    <path d="M267 64V44" stroke="#78AA8E" stroke-width="3"/>
+
+    <!-- Civic administration building -->
+
+    <path d="M333 167 L405 117 L477 167Z" fill="#80B497"/>
+
+    <rect x="341" y="167" width="128" height="123" fill="#B1D3BE"/>
+
+    <rect x="330" y="164" width="150" height="9" rx="2" fill="#91BFA3"/>
+
+    <circle cx="405" cy="151" r="10" fill="#EAF5ED"/>
+
+    <path d="M405 145V151L410 154" stroke="#77A98B" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Building pillars -->
+
+    <g fill="#E6F3EA">
+        <rect x="353" y="180" width="11" height="92"/>
+        <rect x="380" y="180" width="11" height="92"/>
+        <rect x="419" y="180" width="11" height="92"/>
+        <rect x="446" y="180" width="11" height="92"/>
+    </g>
+
+    <path d="M392 290V244 A13 13 0 0 1 418 244 V290Z" fill="#7EAF93"/>
+
+    <rect x="332" y="274" width="146" height="7" fill="#8FBEA2"/>
+
+    <rect x="325" y="282" width="160" height="8" fill="#A0C9AE"/>
+
+    <!-- Right office building -->
+
+    <rect x="500" y="135" width="79" height="155" rx="2" fill="url(#foregroundGradient)"/>
+
+    <rect x="510" y="145" width="59" height="137" fill="url(#windows)"/>
+
+    <rect x="514" y="120" width="50" height="15" fill="#9BC7AC"/>
+
+    <!-- Residential building -->
+
+    <rect x="599" y="182" width="75" height="108" fill="#ACCFB8"/>
+
+    <path d="M590 183 L636 145 L683 183Z" fill="#85B89A"/>
+
+    <g fill="#E9F5EC">
+        <rect x="611" y="197" width="15" height="21" rx="1"/>
+        <rect x="646" y="197" width="15" height="21" rx="1"/>
+        <rect x="611" y="234" width="15" height="21" rx="1"/>
+        <rect x="646" y="234" width="15" height="21" rx="1"/>
+    </g>
+
+    <!-- Streetlights -->
+
+    <g stroke="#7BA88C" stroke-width="3" stroke-linecap="round">
+        <path d="M203 290V205Q203 190 216 190H225"/>
+        <path d="M486 290V211Q486 196 499 196H508"/>
+    </g>
+
+    <g fill="#8AB79A">
+        <rect x="218" y="188" width="16" height="6" rx="3"/>
+        <rect x="501" y="194" width="16" height="6" rx="3"/>
+    </g>
+
+    <!-- Trees -->
+
+    <g>
+        <path d="M65 290V230" stroke="#7DA78B" stroke-width="5"/>
+
+        <ellipse cx="65" cy="222" rx="29" ry="38" fill="#92C2A2"/>
+
+        <ellipse cx="52" cy="240" rx="23" ry="26" fill="#A4CDB1"/>
+
+        <path d="M697 290V221" stroke="#7DA78B" stroke-width="5"/>
+
+        <ellipse cx="697" cy="212" rx="28" ry="39" fill="#89BA9B"/>
+
+        <ellipse cx="683" cy="238" rx="24" ry="27" fill="#A4CDB1"/>
+
+        <path d="M319 290V249" stroke="#7DA78B" stroke-width="4"/>
+
+        <ellipse cx="319" cy="239" rx="19" ry="29" fill="#96C3A5"/>
+    </g>
+
+    <!-- Foreground -->
+
+    <path d="M0 290
+             Q50 270 100 290
+             Q150 274 200 290
+             Q250 279 300 290
+             Q350 274 400 290
+             Q450 279 500 290
+             Q550 274 600 290
+             Q660 271 720 290
+             V300H0Z"
+          fill="#A9CFB6"/>
+
+    <path d="M0 294H720" stroke="#91BFA2" stroke-width="2"/>
+
+</svg>

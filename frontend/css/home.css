@@ -1,0 +1,1038 @@
+
+/* =========================================
+   CIVICFIX HOMEPAGE
+========================================= */
+
+.home-page {
+    --home-dark: #163D38;
+    --home-green: #007E68;
+    --home-light: #EDF4F2;
+    --home-text: #24312E;
+    --home-muted: #52635E;
+    --home-border: #D3E1DC;
+
+    margin: 0;
+    background: #FFFFFF;
+    color: var(--home-text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.home-page * {
+    box-sizing: border-box;
+}
+
+.home-page a {
+    text-decoration: none;
+}
+
+.home-container {
+    width: 90%;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.home-header {
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--home-border);
+}
+
+.home-navbar {
+    min-height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.home-logo {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1.2px;
+    color: var(--home-dark);
+}
+
+.home-logo span {
+    color: var(--home-green);
+}
+
+.home-nav {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+}
+
+.home-nav a {
+    font-size: 15px;
+    color: var(--home-text);
+    padding: 28px 0;
+    border-bottom: 2px solid transparent;
+}
+
+.home-nav a.active,
+.home-nav a:hover {
+    color: var(--home-green);
+    border-bottom-color: var(--home-green);
+}
+
+.home-signin {
+    padding: 12px 25px;
+    border: 1px solid var(--home-dark);
+    color: var(--home-dark);
+    font-size: 15px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.home-signin:hover {
+    background: var(--home-dark);
+    color: #FFFFFF;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.home-hero {
+    background: var(--home-light);
+    padding: 58px 0;
+}
+
+.hero-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.hero-label {
+    color: var(--home-green);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin: 0 0 20px;
+}
+
+.hero-copy h1 {
+    color: var(--home-dark);
+    font-size: clamp(34px, 3.6vw, 55px);
+    line-height: 1.16;
+    letter-spacing: -1.8px;
+    margin: 0 0 24px;
+}
+
+.hero-description {
+    max-width: 510px;
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--home-muted);
+    margin: 0 0 30px;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.home-primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    padding: 14px 24px;
+    background: var(--home-green);
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.home-primary-btn:hover {
+    background: var(--home-dark);
+}
+
+.home-text-btn {
+    color: var(--home-dark);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.home-text-btn:hover {
+    color: var(--home-green);
+    text-decoration: underline;
+}
+
+.hero-visual {
+    min-width: 0;
+    height: 370px;
+    background: #DCE8E3;
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.hero-visual img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* =========================================
+   SECTION HEADINGS
+========================================= */
+
+.home-section-heading {
+    margin-bottom: 30px;
+}
+
+.home-section-heading h2,
+.home-explore h2,
+.home-about h2 {
+    font-size: 30px;
+    line-height: 1.3;
+    color: var(--home-dark);
+    letter-spacing: -0.6px;
+    margin: 0 0 12px;
+}
+
+.home-section-heading p,
+.home-explore p,
+.home-about p {
+    font-size: 16px;
+    color: var(--home-muted);
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* =========================================
+   ISSUE CATEGORIES
+========================================= */
+
+.home-categories {
+    padding: 65px 0;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.home-category {
+    border: 1px solid var(--home-border);
+    background: #FFFFFF;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.home-category img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+}
+
+.home-category h3 {
+    color: var(--home-dark);
+    font-size: 19px;
+    margin: 18px 20px 8px;
+}
+
+.home-category p {
+    color: var(--home-muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 20px 20px;
+}
+
+/* =========================================
+   HOW IT WORKS
+========================================= */
+
+.home-process {
+    padding: 60px 0;
+    border-top: 1px solid var(--home-border);
+    background: #F8FAF9;
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 45px;
+}
+
+.process-step {
+    padding-top: 20px;
+    border-top: 2px solid var(--home-green);
+}
+
+.process-number {
+    display: block;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--home-green);
+    margin-bottom: 18px;
+}
+
+.process-step h3 {
+    font-size: 20px;
+    color: var(--home-dark);
+    margin: 0 0 12px;
+}
+
+.process-step p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--home-muted);
+    margin: 0;
+}
+
+/* =========================================
+   EXPLORE SECTION
+========================================= */
+
+.home-explore {
+    background: var(--home-light);
+    padding: 42px 0;
+}
+
+.explore-layout {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.home-outline-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 15px 24px;
+    border: 1px solid var(--home-dark);
+    color: var(--home-dark);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.home-outline-btn:hover {
+    background: var(--home-dark);
+    color: #FFFFFF;
+}
+
+/* =========================================
+   ABOUT SECTION
+========================================= */
+
+.home-about {
+    padding: 60px 0;
+}
+
+.home-about p {
+    max-width: 850px;
+    margin-bottom: 14px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.home-footer {
+    background: var(--home-dark);
+    color: #FFFFFF;
+    padding: 45px 0 20px;
+}
+
+.footer-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 35px;
+}
+
+.footer-brand .home-logo {
+    color: #FFFFFF;
+}
+
+.footer-brand .home-logo span {
+    color: #80D3BE;
+}
+
+.footer-brand p {
+    color: #C8DBD5;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-top: 14px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+}
+
+.footer-links h3 {
+    font-size: 16px;
+    margin: 0 0 5px;
+}
+
+.footer-links a {
+    color: #C8DBD5;
+    font-size: 14px;
+}
+
+.footer-links a:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    border-top: 1px solid #42635D;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.footer-bottom p {
+    color: #C8DBD5;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.home-page a:focus-visible {
+    outline: 3px solid #52748A;
+    outline-offset: 4px;
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .hero-layout {
+        gap: 30px;
+    }
+
+    .hero-visual {
+        height: 330px;
+    }
+
+    .category-grid {
+        gap: 18px;
+    }
+
+    .process-grid {
+        gap: 25px;
+    }
+
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 768px) {
+
+    .home-navbar {
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 18px 0 0;
+    }
+
+    .home-nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 30px;
+    }
+
+    .home-nav a {
+        padding: 12px 0;
+    }
+
+    .home-logo {
+        font-size: 27px;
+    }
+
+    .home-hero {
+        padding: 35px 0;
+    }
+
+    .hero-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .hero-copy h1 {
+        font-size: clamp(32px, 7vw, 44px);
+        letter-spacing: -1px;
+    }
+
+    .hero-description {
+        font-size: 16px;
+    }
+
+    .hero-visual {
+        height: 280px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .home-category img {
+        height: 135px;
+    }
+
+    .home-category h3 {
+        font-size: 17px;
+        margin: 14px 14px 8px;
+    }
+
+    .home-category p {
+        font-size: 13px;
+        margin: 0 14px 15px;
+    }
+
+    .process-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .explore-layout {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .home-section-heading h2,
+    .home-explore h2,
+    .home-about h2 {
+        font-size: 26px;
+    }
+
+    .home-categories,
+    .home-process,
+    .home-about {
+        padding: 40px 0;
+    }
+
+    .footer-layout {
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-category img {
+        height: 170px;
+    }
+
+    .hero-visual {
+        height: 220px;
+    }
+
+}
+/* =========================================
+   FLOATING SCROLL ARROW
+========================================= */
+
+.home-scroll-btn {
+    position: fixed;
+    right: 22px;
+    bottom: 45px;
+    z-index: 1000;
+
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #52748A;
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+
+    animation: homeArrowBounce 1.8s infinite;
+
+    transition: background 0.2s;
+}
+
+.home-scroll-btn:hover {
+    background: #3D596C;
+    animation-play-state: paused;
+}
+
+.home-scroll-btn:focus-visible {
+    outline: 3px solid #163D38;
+    outline-offset: 4px;
+}
+
+.home-scroll-btn[hidden] {
+    display: none !important;
+}
+
+@keyframes homeArrowBounce {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(7px);
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .home-scroll-btn {
+        right: 15px;
+        bottom: 25px;
+        width: 44px;
+        height: 44px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .home-scroll-btn {
+        animation: none;
+    }
+
+}
+/* SCROLL ARROW LABEL AND SIZE */
+
+.home-scroll-btn {
+    width: 56px;
+    height: 56px;
+    overflow: visible;
+}
+
+.home-scroll-btn svg {
+    width: 28px;
+    height: 28px;
+}
+
+.home-scroll-label {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+
+    font-size: 13px;
+    font-weight: 600;
+    font-family: Arial, sans-serif;
+
+    color: #3D596C;
+    background: #FFFFFF;
+    padding: 5px 9px;
+    border-radius: 4px;
+
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+@media (max-width: 768px) {
+
+    .home-scroll-btn {
+        width: 50px;
+        height: 50px;
+        right: 25px;
+    }
+
+    .home-scroll-label {
+        font-size: 12px;
+    }
+
+}
+/* =========================================
+   REDESIGNED ABOUT SECTION
+========================================= */
+
+.home-page .home-about {
+    padding: 48px 0;
+    background: #ffffff;
+}
+
+.home-page .civic-about-layout {
+    display: grid;
+    grid-template-columns: 1.12fr 1fr;
+    gap: 32px;
+    align-items: center;
+    max-width: 1480px;
+}
+
+.home-page .civic-about-copy h2 {
+    font-size: clamp(32px, 3.5vw, 52px);
+    color: #123d32;
+    line-height: 1.12;
+    margin: 0 0 18px;
+}
+
+.home-page .civic-about-copy > p {
+    font-size: 20px;
+    line-height: 1.55;
+    max-width: none;
+    margin: 0 0 36px;
+    color: #24312e;
+}
+
+
+/* =========================================
+   ABOUT ILLUSTRATION
+========================================= */
+
+.home-page .civic-about-art {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+/* =========================================
+   CIVICFIX USER ROLES
+========================================= */
+
+.home-page .civic-roles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+}
+
+.home-page .civic-roles article {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 0 15px;
+    border-right: 1px solid #d3e1dc;
+}
+
+.home-page .civic-roles article:first-child {
+    padding-left: 0;
+}
+
+.home-page .civic-roles article:last-child {
+    border: 0;
+    padding-right: 0;
+}
+
+.home-page .civic-roles svg {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    color: #08774c;
+}
+
+.home-page .civic-roles h3 {
+    font-size: 19px;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    color: #172a25;
+}
+
+.home-page .civic-roles p {
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 0;
+    color: #344740;
+}
+
+
+/* =========================================
+   PREMIUM CIVICFIX FOOTER
+========================================= */
+
+.home-page .civic-footer {
+    background: linear-gradient(
+        115deg,
+        #07513e,
+        #063b30 70%
+    );
+
+    color: #ffffff;
+    padding: 48px 0 0;
+}
+
+.home-page .civic-footer .home-container {
+    width: 94%;
+    max-width: 1540px;
+}
+
+.home-page .civic-footer .footer-layout {
+    display: grid;
+
+    grid-template-columns:
+        1.7fr
+        1fr
+        1fr
+        1fr
+        0.85fr;
+
+    gap: 0;
+    align-items: start;
+}
+
+
+/* =========================================
+   FOOTER BRANDING
+========================================= */
+
+.home-page .civic-footer .footer-brand {
+    padding: 0 32px 0 12px;
+}
+
+.home-page .civic-footer .footer-brand .home-logo {
+    font-size: clamp(38px, 4vw, 58px);
+    color: #ffffff;
+    line-height: 1.1;
+}
+
+.home-page .civic-footer .home-logo span {
+    color: #8bd6a7;
+}
+
+.home-page .civic-footer .footer-brand h3 {
+    font-size: 21px;
+    color: #ffffff;
+    margin: 14px 0;
+    line-height: 1.35;
+}
+
+.home-page .civic-footer .footer-brand p {
+    font-size: 18px;
+    color: #e0eee7;
+    line-height: 1.55;
+    margin: 0;
+}
+
+
+/* =========================================
+   FOOTER NAVIGATION COLUMNS
+========================================= */
+
+.home-page .civic-footer .footer-links {
+    border-left: 1px solid #578676;
+    padding: 0 24px;
+    min-height: 160px;
+}
+
+.home-page .civic-footer .footer-links h3 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ffffff;
+    font-size: 23px;
+    line-height: 1.3;
+    margin: 0 0 24px;
+}
+
+.home-page .civic-footer .footer-links h3 svg {
+    width: 25px;
+    height: 25px;
+    color: #a8dfb8;
+    flex-shrink: 0;
+}
+
+.home-page .civic-footer .footer-links a {
+    display: block;
+    color: #edf6f0;
+    font-size: 18px;
+    line-height: 1.4;
+    margin: 0 0 14px;
+    text-decoration: none;
+}
+
+.home-page .civic-footer .footer-links a:hover {
+    color: #a8dfb8;
+    text-decoration: underline;
+}
+
+.home-page .civic-footer a:focus-visible {
+    outline: 2px solid #a8dfb8;
+    outline-offset: 5px;
+}
+
+
+/* =========================================
+   FOOTER CITY SKYLINE
+========================================= */
+
+.home-page .civic-footer-skyline {
+    height: 135px;
+    margin-top: 18px;
+
+    background-image:
+        url("../assets/images/legal/skyline.svg");
+
+    background-position: center bottom;
+    background-size: auto 100%;
+    background-repeat: no-repeat;
+
+    opacity: 0.55;
+}
+
+
+/* =========================================
+   COPYRIGHT AND DEVELOPER CREDIT
+========================================= */
+
+.home-page .civic-footer .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    border-top: 1px solid #6c9b88;
+
+    margin: 0;
+    padding: 22px 0 26px;
+}
+
+.home-page .civic-footer .footer-bottom p {
+    font-size: 16px;
+    color: #edf6f0;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.home-page .civic-footer .footer-bottom strong {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN — SMALLER DESKTOP
+========================================= */
+
+@media (max-width: 1200px) {
+
+    .home-page .civic-about-layout {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .home-page .civic-roles {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .home-page .civic-roles article {
+        border: 0;
+        padding: 0;
+    }
+
+    .home-page .civic-footer .footer-links {
+        padding: 0 14px;
+    }
+
+    .home-page .civic-footer .footer-links h3 {
+        font-size: 20px;
+    }
+
+    .home-page .civic-footer .footer-links a {
+        font-size: 16px;
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN — TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+    .home-page .civic-footer .footer-layout {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+    }
+
+    .home-page .civic-footer .footer-brand {
+        grid-column: 1 / -1;
+        padding: 0;
+    }
+
+    .home-page .civic-footer .footer-links {
+        min-height: 0;
+    }
+
+    .home-page .civic-footer .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN — MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+
+    .home-page .civic-about-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .home-page .civic-about-copy > p {
+        font-size: 17px;
+    }
+
+    .home-page .civic-footer .footer-links {
+        padding: 0 10px;
+    }
+
+    .home-page .civic-footer-skyline {
+        height: 95px;
+    }
+
+    .home-page .civic-footer .footer-bottom p {
+        font-size: 14px;
+    }
+
+}
+/* Footer skyline refinement */
+
+.home-page .civic-footer-skyline {
+    height: 180px;
+    margin-top: 10px;
+    background-size: 100% 100%;
+    opacity: 0.35;
+}
+
+@media (max-width: 650px) {
+    .home-page .civic-footer-skyline {
+        height: 100px;
+    }
+}

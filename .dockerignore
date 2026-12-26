@@ -1,0 +1,13 @@
+.git
+.env
+.env.*
+**/target
+**/uploads
+**/*.zip
+**/*.sql
+**/*.key
+**/*.pem
+**/*.p12
+**/*.jks
+**/application.properties
+**/application-local.properties

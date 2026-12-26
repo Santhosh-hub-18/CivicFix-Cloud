@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create an account | CivicFix</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/register.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container navbar">
+            <a href="../index.html" class="logo">
+                CivicFix<span>.</span>
+            </a>
+
+            <a href="../index.html" class="back-home">
+                &larr; Back to home
+            </a>
+        </div>
+    </header>
+
+    <main class="register-layout">
+
+        <!-- Left panel -->
+        <aside class="brand-panel">
+
+            <div class="brand-intro">
+
+                <svg class="civic-illustration"
+                     viewBox="0 0 300 65"
+                     aria-hidden="true">
+
+                    <g fill="none"
+                       stroke="currentColor"
+                       stroke-width="1.8"
+                       stroke-linecap="round"
+                       stroke-linejoin="round">
+
+                        <circle cx="38" cy="17" r="8"/>
+
+                        <path d="M20 49 V38 Q20 29 38 29
+                                 Q56 29 56 38 V49 Z"/>
+
+                        <path d="M68 32 H120"
+                              stroke-dasharray="4 5"/>
+
+                        <circle cx="150" cy="32" r="19"/>
+
+                        <path d="M141 32 L147 38 L160 25"/>
+
+                        <path d="M180 32 H232"
+                              stroke-dasharray="4 5"/>
+
+                        <path d="M238 21 L260 7 L282 21 Z
+                                 M241 49 H279
+                                 M245 25 V45
+                                 M260 25 V45
+                                 M275 25 V45
+                                 M238 54 H282"/>
+                    </g>
+
+                </svg>
+
+                <h2 class="brand-tagline">
+                    Connecting citizens
+                    <span>to solutions.</span>
+                </h2>
+
+                <div class="brand-line"></div>
+
+            </div>
+
+            <div class="photo-grid">
+                <img src="../assets/images/login/road-damage.png"
+                     alt="Damaged road">
+
+                <img src="../assets/images/login/streetlight.png"
+                     alt="Unlit streetlight">
+
+                <img src="../assets/images/login/garbage.png"
+                     alt="Roadside garbage">
+
+                <img src="../assets/images/login/drainage.png"
+                     alt="Drainage issue">
+
+                <img src="../assets/images/login/water-leakage.png"
+                     alt="Water leakage">
+
+                <img src="../assets/images/login/footpath.png"
+                     alt="Damaged footpath">
+            </div>
+
+        </aside>
+
+        <!-- Right panel -->
+        <section class="register-panel">
+
+            <div class="register-content">
+
+                <h1>Create an account</h1>
+
+                <p class="register-description">
+                    Register to report and track local issues.
+                </p>
+
+                <form id="registerForm">
+
+                    <div class="form-group">
+                        <label for="fullName">Full name</label>
+
+                        <input type="text"
+                               id="fullName"
+                               name="fullName"
+                               placeholder="Enter your full name"
+                               autocomplete="name"
+                               maxlength="100"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email address</label>
+
+                        <input type="email"
+                               id="email"
+                               name="email"
+                               placeholder="Enter your email"
+                               autocomplete="email"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mobile">
+                            Mobile number
+                            <span class="optional">(optional)</span>
+                        </label>
+
+                        <input type="tel"
+                               id="mobile"
+                               name="mobile"
+                               placeholder="Enter your mobile number"
+                               autocomplete="tel-national"
+                               inputmode="numeric"
+                               pattern="[6-9][0-9]{9}"
+                               maxlength="10"
+                               title="Enter a valid 10-digit Indian mobile number">
+                    </div>
+
+                    <div class="password-row">
+
+                        <div class="form-group">
+                            <label for="password">Password</label>
+
+                            <div class="password-wrapper">
+
+                                <input type="password"
+                                       id="password"
+                                       name="password"
+                                       placeholder="Create password"
+                                       autocomplete="new-password"
+                                       minlength="8"
+                                       required>
+
+                                <button type="button"
+                                        class="toggle-password"
+                                        data-target="password"
+                                        aria-controls="password"
+                                        aria-label="Show password">
+                                    Show
+                                </button>
+
+                            </div>
+
+                            <small class="password-hint">
+                                Minimum 8 characters
+                            </small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirmPassword">
+                                Confirm password
+                            </label>
+
+                            <div class="password-wrapper">
+
+                                <input type="password"
+                                       id="confirmPassword"
+                                       name="confirmPassword"
+                                       placeholder="Repeat password"
+                                       autocomplete="new-password"
+                                       required>
+
+                                <button type="button"
+                                        class="toggle-password"
+                                        data-target="confirmPassword"
+                                        aria-controls="confirmPassword"
+                                        aria-label="Show confirmation password">
+                                    Show
+                                </button>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <label class="terms">
+                        <input type="checkbox"
+                               id="terms"
+                               name="terms"
+                               required>
+
+                        <span>
+                            I agree to the
+                            <a href="terms.html"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                                Terms &amp; Conditions
+                            </a>
+                            and acknowledge the
+                            <a href="privacy.html"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                                Privacy Policy
+                            </a>.
+                        </span>
+                    </label>
+
+                    <p id="formMessage"
+                       class="form-message"
+                       role="status"
+                       aria-live="polite"></p>
+
+                    <button type="submit" class="register-btn">
+                        Create account
+                    </button>
+
+                </form>
+
+                <p class="signin-link">
+                    Already have an account?
+                    <a href="login.html">Sign in</a>
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/register.js"></script>
+
+</body>
+</html>

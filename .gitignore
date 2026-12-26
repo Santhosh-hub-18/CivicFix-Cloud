@@ -1,0 +1,15 @@
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.jks
+*.zip
+*.log
+*.sql
+uploads/
+target/
+.idea/
+.vscode/
+application.properties
+application-local.properties

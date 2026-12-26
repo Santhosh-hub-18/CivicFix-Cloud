@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Administrator Dashboard | CivicFix</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <link rel="stylesheet"
+          href="../css/citizen-dashboard.css">
+
+    <link rel="stylesheet"
+          href="../css/admin-dashboard.css">
+
+    <!-- Lucide Icons -->
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js">
+    </script>
+
+</head>
+
+<body>
+
+    <!-- Dashboard header -->
+
+    <header class="dashboard-header">
+
+        <div class="header-left">
+
+            <button type="button"
+                    id="menuToggle"
+                    class="menu-toggle"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+
+                <i data-lucide="menu"></i>
+
+            </button>
+
+            <a href="../index.html" class="logo">
+                CivicFix<span>.</span>
+            </a>
+
+            <span class="admin-portal-label">
+                Administration
+            </span>
+
+        </div>
+
+        <div class="header-right">
+
+            <button type="button"
+                    id="notificationBtn"
+                    class="notification-btn"
+                    aria-label="Pending administrative actions">
+
+                <i data-lucide="bell"></i>
+
+                <span id="notificationCount">0</span>
+
+            </button>
+
+            <button type="button"
+                    id="profileBtn"
+                    class="profile-btn">
+
+                <span class="profile-avatar">A</span>
+
+                <span id="headerUsername">
+                    Administrator
+                </span>
+
+                <i data-lucide="chevron-down"></i>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <div class="dashboard-layout admin-layout">
+
+        <!-- Sidebar -->
+
+        <aside class="dashboard-sidebar" id="dashboardSidebar">
+
+    <div class="sidebar-heading">
+        WORKSPACE
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Administrator navigation">
+
+        <button type="button"
+                class="sidebar-link active"
+                data-section="overview">
+
+            <i data-lucide="layout-dashboard"></i>
+            <span>Overview</span>
+
+        </button>
+
+        <div class="sidebar-group-label">
+            COMPLAINTS
+        </div>
+
+        <button type="button"
+                class="sidebar-link"
+                data-section="complaints">
+
+            <i data-lucide="clipboard-list"></i>
+            <span>All complaints</span>
+
+        </button>
+
+        <button type="button"
+                class="sidebar-link"
+                data-section="verification">
+
+            <i data-lucide="shield-check"></i>
+            <span>Verification</span>
+
+            <span class="sidebar-count"
+                  id="verificationCount">0</span>
+
+        </button>
+
+        <button type="button"
+                class="sidebar-link"
+                data-section="approvals">
+
+            <i data-lucide="list-checks"></i>
+            <span>Approvals</span>
+
+            <span class="sidebar-count"
+                  id="approvalCount">0</span>
+
+        </button>
+
+        <div class="sidebar-group-label">
+            MANAGEMENT
+        </div>
+
+        <button type="button"
+                class="sidebar-link"
+                data-section="departments">
+
+            <i data-lucide="building-2"></i>
+            <span>Departments</span>
+
+        </button>
+
+        <button type="button"
+                class="sidebar-link"
+                data-section="users">
+
+            <i data-lucide="users"></i>
+            <span>Users</span>
+
+        </button>
+
+        <button type="button"
+                class="sidebar-link"
+                data-section="analytics">
+
+            <i data-lucide="chart-column"></i>
+            <span>Analytics</span>
+
+        </button>
+
+        <button type="button"
+                class="sidebar-link"
+                data-section="activity">
+
+            <i data-lucide="history"></i>
+            <span>Activity logs</span>
+
+        </button>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <button type="button"
+                class="sidebar-link"
+                data-section="settings">
+
+            <i data-lucide="settings"></i>
+            <span>Settings</span>
+
+        </button>
+
+        <button type="button"
+                id="logoutBtn"
+                class="sidebar-link">
+
+            <i data-lucide="log-out"></i>
+            <span>Sign out</span>
+
+        </button>
+
+    </div>
+
+</aside>
+
+
+        <!-- Main dashboard -->
+
+        <main class="dashboard-main">
+
+            <!-- OVERVIEW SECTION -->
+
+            <section id="overviewSection"
+                     class="dashboard-section">
+
+                <div class="welcome-header">
+
+                    <div>
+
+                        <span class="dashboard-label">
+
+                            ADMINISTRATOR DASHBOARD
+
+                        </span>
+
+                        <h1>Dashboard overview</h1>
+
+                        <p>
+
+                            Monitor complaints, departments
+                            and resolution activities.
+
+                        </p>
+
+                    </div>
+
+                    <div class="dashboard-date">
+
+                        <i data-lucide="calendar-days"></i>
+
+                        <span id="currentDate"></span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Statistics cards -->
+
+                <div class="stats-grid admin-stats-grid">
+
+                    <article class="stat-card">
+
+                        <div class="stat-heading">
+
+                            <p>Total complaints</p>
+
+                            <i data-lucide="clipboard-list"></i>
+
+                        </div>
+
+                        <h2 id="totalComplaints">0</h2>
+
+                        <span>All registered complaints</span>
+
+                    </article>
+
+
+                    <article class="stat-card pending-card">
+
+                        <div class="stat-heading">
+
+                            <p>Pending verification</p>
+
+                            <i data-lucide="shield-alert"></i>
+
+                        </div>
+
+                        <h2 id="pendingComplaints">0</h2>
+
+                        <span>Awaiting administrator review</span>
+
+                    </article>
+
+
+                    <article class="stat-card assigned-card">
+
+                        <div class="stat-heading">
+
+                            <p>Assigned</p>
+
+                            <i data-lucide="building-2"></i>
+
+                        </div>
+
+                        <h2 id="assignedComplaints">0</h2>
+
+                        <span>Assigned to departments</span>
+
+                    </article>
+
+
+                    <article class="stat-card progress-card">
+
+                        <div class="stat-heading">
+
+                            <p>In progress</p>
+
+                            <i data-lucide="wrench"></i>
+
+                        </div>
+
+                        <h2 id="progressComplaints">0</h2>
+
+                        <span>Resolution work underway</span>
+
+                    </article>
+
+
+                    <article class="stat-card approval-card">
+
+                        <div class="stat-heading">
+
+                            <p>Awaiting approval</p>
+
+                            <i data-lucide="list-checks"></i>
+
+                        </div>
+
+                        <h2 id="awaitingApproval">0</h2>
+
+                        <span>Completion evidence submitted</span>
+
+                    </article>
+
+
+                    <article class="stat-card resolved-card">
+
+                        <div class="stat-heading">
+
+                            <p>Resolved</p>
+
+                            <i data-lucide="circle-check"></i>
+
+                        </div>
+
+                        <h2 id="resolvedComplaints">0</h2>
+
+                        <span>Approved resolutions</span>
+
+                    </article>
+
+
+                    <article class="stat-card rejected-card">
+
+                        <div class="stat-heading">
+
+                            <p>Rejected</p>
+
+                            <i data-lucide="circle-x"></i>
+
+                        </div>
+
+                        <h2 id="rejectedComplaints">0</h2>
+
+                        <span>Rejected submissions</span>
+
+                    </article>
+
+
+                    <article class="stat-card">
+
+                        <div class="stat-heading">
+
+                            <p>Active departments</p>
+
+                            <i data-lucide="network"></i>
+
+                        </div>
+
+                        <h2 id="activeDepartments">0</h2>
+
+                        <span>Available service departments</span>
+
+                    </article>
+
+                </div>
+
+
+                <!-- Analytics overview -->
+
+                <div class="dashboard-content-grid">
+
+                    <article class="dashboard-panel">
+
+                        <div class="panel-heading">
+
+                            <h2>Complaint trends</h2>
+
+                            <p>Reported and resolved complaints</p>
+
+                        </div>
+
+                        <div class="chart-container">
+
+                            <canvas id="complaintTrendChart"
+                                    role="img"
+                                    aria-label="Complaint trends">
+                            </canvas>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="dashboard-panel">
+
+                        <div class="panel-heading">
+
+                            <h2>Complaint distribution</h2>
+
+                            <p>Complaints grouped by status</p>
+
+                        </div>
+
+                        <div class="chart-container">
+
+                            <canvas id="statusChart"
+                                    role="img"
+                                    aria-label="Complaint status distribution">
+                            </canvas>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- Department performance -->
+
+                <div class="dashboard-content-grid">
+
+                    <article class="dashboard-panel">
+
+                        <div class="panel-heading">
+
+                            <h2>Department performance</h2>
+
+                            <p>Complaint resolution rates</p>
+
+                        </div>
+
+                        <div id="departmentPerformance"
+                             class="department-performance">
+                        </div>
+
+                    </article>
+
+
+                    <article class="dashboard-panel">
+
+                        <div class="panel-heading">
+
+                            <h2>Recent administrative activity</h2>
+
+                            <p>Latest management actions</p>
+
+                        </div>
+
+                        <div id="recentActivity"
+                             class="activity-list">
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- Complaints requiring attention -->
+
+                <article class="dashboard-panel">
+
+                    <div class="table-heading">
+
+                        <div>
+
+                            <h2>Complaints requiring attention</h2>
+
+                            <p>
+
+                                Review pending complaints
+                                and resolution requests.
+
+                            </p>
+
+                        </div>
+
+                        <button type="button"
+                                id="viewAllComplaints"
+                                class="text-btn">
+
+                            View all
+
+                            <i data-lucide="arrow-right"></i>
+
+                        </button>
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table class="complaint-table admin-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Complaint ID</th>
+                                    <th>Issue</th>
+                                    <th>Location</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="attentionTableBody">
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- ALL COMPLAINTS SECTION -->
+
+            <section id="complaintsSection"
+                     class="dashboard-section"
+                     hidden>
+
+                <div class="section-heading">
+
+                    <h1>All complaints</h1>
+
+                    <p>
+
+                        Search, filter and manage
+                        registered complaints.
+
+                    </p>
+
+                </div>
+
+                <article class="dashboard-panel">
+
+                    <div class="admin-filters">
+
+                        <input type="search"
+                               id="complaintSearch"
+                               placeholder="Search ID, issue or location"
+                               aria-label="Search complaints">
+
+                        <select id="statusFilter"
+                                aria-label="Filter by status">
+
+                            <option value="all">
+                                All statuses
+                            </option>
+
+                            <option value="submitted">
+                                Submitted
+                            </option>
+
+                            <option value="assigned">
+                                Assigned
+                            </option>
+
+                            <option value="progress">
+                                In progress
+                            </option>
+
+                            <option value="approval">
+                                Awaiting approval
+                            </option>
+
+                            <option value="resolved">
+                                Resolved
+                            </option>
+
+                            <option value="rejected">
+                                Rejected
+                            </option>
+
+                        </select>
+
+                        <select id="priorityFilter"
+                                aria-label="Filter by priority">
+
+                            <option value="all">
+                                All priorities
+                            </option>
+
+                            <option value="low">Low</option>
+
+                            <option value="medium">Medium</option>
+
+                            <option value="high">High</option>
+
+                            <option value="urgent">Urgent</option>
+
+                            <option value="unassessed">
+                                Not assessed
+                            </option>
+
+                        </select>
+
+                        <select id="departmentFilter"
+                                aria-label="Filter by department">
+
+                            <option value="all">
+                                All departments
+                            </option>
+
+                        </select>
+
+                        <button type="button"
+                                id="resetFilters"
+                                class="secondary-btn">
+
+                            Reset
+
+                        </button>
+
+                    </div>
+
+                    <p id="complaintCount"
+                       class="record-count"
+                       role="status">
+
+                        0 complaints found
+
+                    </p>
+
+                    <div class="table-wrapper">
+
+                        <table class="complaint-table admin-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Complaint ID</th>
+                                    <th>Issue</th>
+                                    <th>Location</th>
+                                    <th>Department</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="allComplaintsBody">
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p id="noComplaints" hidden>
+
+                        No matching complaints found.
+
+                    </p>
+
+                </article>
+
+            </section>
+
+
+            <!-- PENDING VERIFICATION SECTION -->
+
+            <section id="verificationSection"
+                     class="dashboard-section"
+                     hidden>
+
+                <div class="section-heading">
+
+                    <h1>Pending verification</h1>
+
+                    <p>
+
+                        Review citizen submissions before
+                        assigning them to departments.
+
+                    </p>
+
+                </div>
+
+                <article class="dashboard-panel">
+
+                    <div class="table-wrapper">
+
+                        <table class="complaint-table admin-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Complaint ID</th>
+                                    <th>Issue</th>
+                                    <th>Category</th>
+                                    <th>Reported date</th>
+                                    <th>Location</th>
+                                    <th>Action</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="verificationTableBody">
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p id="noPendingVerification"
+                       class="empty-state"
+                       hidden>
+
+                        No complaints awaiting verification.
+
+                    </p>
+
+                </article>
+
+            </section>
+
+
+            <!-- RESOLUTION APPROVALS SECTION -->
+
+            <section id="approvalsSection"
+                     class="dashboard-section"
+                     hidden>
+
+                <div class="section-heading">
+
+                    <h1>Resolution approvals</h1>
+
+                    <p>
+
+                        Review department completion evidence
+                        before approving resolutions.
+
+                    </p>
+
+                </div>
+
+                <article class="dashboard-panel">
+
+                    <div class="table-wrapper">
+
+                        <table class="complaint-table admin-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Complaint ID</th>
+                                    <th>Issue</th>
+                                    <th>Department</th>
+                                    <th>Submitted date</th>
+                                    <th>Action</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="approvalTableBody">
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p id="noPendingApprovals"
+                       class="empty-state"
+                       hidden>
+
+                        No resolutions awaiting approval.
+
+                    </p>
+
+                </article>
+
+            </section>
+
+
+            <!-- DEPARTMENTS SECTION -->
+
+            <section id="departmentsSection"
+                     class="dashboard-section"
+                     hidden>
+
+                <div class="welcome-header">
+
+                    <div>
+
+                        <h1>Departments</h1>
+
+                        <p>
+
+                            Monitor department workloads
+                            and resolution performance.
+
+                        </p>
+
+                    </div>
+
+                    <button type="button"
+                            id="addDepartmentBtn"
+                            class="primary-btn"
+                            disabled
+                            title="Available after backend integration">
+
+                        <i data-lucide="plus"></i>
+
+                        Add department
+
+                    </button>
+
+                </div>
+
+                <div id="departmentGrid"
+                     class="department-grid">
+
+                </div>
+
+            </section>
+
+
+            <!-- USER MANAGEMENT SECTION -->
+
+            <section id="usersSection"
+                     class="dashboard-section"
+                     hidden>
+
+                <div class="section-heading">
+
+                    <h1>User management</h1>
+
+                    <p>
+
+                        Manage citizen and department accounts.
+
+                    </p>
+
+                </div>
+
+                <article class="dashboard-panel">
+
+                    <div class="empty-state">
+
+                        <i data-lucide="users"></i>
+
+                        <h2>Account management</h2>
+
+                        <p>
+
+                            Secure account management will
+                            become available after authentication
+                            and database integration.
+
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- ANALYTICS SECTION -->
+
+            <section id="analyticsSection"
+                     class="dashboard-section"
+                     hidden>
+
+                <div class="section-heading">
+
+                    <h1>Analytics</h1>
+
+                    <p>
+
+                        Analyse complaint categories
+                        and department workloads.
+
+                    </p>
+
+                </div>
+
+                <div class="dashboard-content-grid">
+
+                    <article class="dashboard-panel">
+
+                        <div class="panel-heading">
+
+                            <h2>Complaints by category</h2>
+
+                            <p>Distribution of infrastructure issues</p>
+
+                        </div>
+
+                        <div class="chart-container analytics-chart">
+
+                            <canvas id="categoryChart"
+                                    role="img"
+                                    aria-label="Complaints by category">
+                            </canvas>
+
+                        </div>
+
+                    </article>
+
+                    <article class="dashboard-panel">
+
+                        <div class="panel-heading">
+
+                            <h2>Department workload</h2>
+
+                            <p>Active complaints by department</p>
+
+                        </div>
+
+                        <div class="chart-container analytics-chart">
+
+                            <canvas id="departmentChart"
+                                    role="img"
+                                    aria-label="Department workload">
+                            </canvas>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- ACTIVITY LOGS SECTION -->
+
+            <section id="activitySection"
+                     class="dashboard-section"
+                     hidden>
+
+                <div class="section-heading">
+
+                    <h1>Activity logs</h1>
+
+                    <p>
+
+                        Review administrative actions
+                        performed during this demonstration.
+
+                    </p>
+
+                </div>
+
+                <article class="dashboard-panel">
+
+                    <div class="table-wrapper">
+
+                        <table class="complaint-table admin-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Date and time</th>
+                                    <th>Administrator</th>
+                                    <th>Action</th>
+                                    <th>Complaint ID</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="activityLogBody">
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- SETTINGS SECTION -->
+
+            <section id="settingsSection"
+                     class="dashboard-section"
+                     hidden>
+
+                <div class="section-heading">
+
+                    <h1>Settings</h1>
+
+                    <p>
+
+                        Administrator account information.
+
+                    </p>
+
+                </div>
+
+                <article class="dashboard-panel">
+
+                    <div class="profile-information">
+
+                        <div class="large-avatar">A</div>
+
+                        <h2>Administrator</h2>
+
+                        <p>Administrative account</p>
+
+                    </div>
+
+                    <div class="profile-details">
+
+                        <div>
+
+                            <span>Account name</span>
+
+                            <p>Administrator</p>
+
+                        </div>
+
+                        <div>
+
+                            <span>Email address</span>
+
+                            <p>admin@example.com</p>
+
+                        </div>
+
+                        <div>
+
+                            <span>Account role</span>
+
+                            <p>Administrator</p>
+
+                        </div>
+
+                        <div>
+
+                            <span>Environment</span>
+
+                            <p>Academic demonstration</p>
+
+                        </div>
+
+                    </div>
+
+                    <p class="demo-notice">
+
+                        Use password recovery on the sign-in page to reset your password.
+
+                    </p>
+
+                </article>
+
+            </section>
+
+
+            <!-- Footer -->
+
+            <footer class="dashboard-footer">
+
+                <p>
+
+                    &copy; 2026 CivicFix.
+                    An independent civic technology project.
+
+                </p>
+
+                <p>
+
+                    Academic project — connected to live project records.
+
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- COMPLAINT MANAGEMENT DIALOG -->
+
+    <dialog id="complaintDialog"
+            class="admin-dialog"
+            aria-labelledby="dialogTitle">
+
+        <div class="dialog-header">
+
+            <div>
+
+                <h2 id="dialogTitle">Complaint details</h2>
+
+                <p id="dialogComplaintId"></p>
+
+            </div>
+
+            <button type="button"
+                    id="closeDialog"
+                    class="dialog-close"
+                    aria-label="Close complaint details">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+
+        <div class="dialog-body">
+
+            <div class="complaint-detail-grid">
+
+                <div>
+
+                    <span>Category</span>
+
+                    <p id="dialogCategory"></p>
+
+                </div>
+
+                <div>
+
+                    <span>Location</span>
+
+                    <p id="dialogLocation"></p>
+
+                </div>
+
+                <div>
+
+                    <span>Reported date</span>
+
+                    <p id="dialogReportedDate"></p>
+
+                </div>
+
+                <div>
+
+                    <span>Current status</span>
+
+                    <p id="dialogStatus"></p>
+
+                </div>
+
+            </div>
+
+
+            <div class="detail-block">
+
+                <h3>Description</h3>
+
+                <p id="dialogDescription"></p>
+
+            </div>
+
+
+            <div class="detail-block">
+
+                <h3>Reported evidence</h3>
+
+                <img id="dialogImage"
+                     class="complaint-evidence"
+                     alt="Reported complaint evidence"
+                     hidden>
+
+                <p id="noEvidence" hidden>
+
+                    No image evidence available.
+
+                </p>
+
+            </div>
+
+
+            <div id="completionEvidenceSection"
+                 class="detail-block"
+                 hidden>
+
+                <h3>Department completion evidence</h3>
+
+                <p id="completionNotes"></p>
+
+                <img id="completionImage"
+                     class="complaint-evidence"
+                     alt="Department completion evidence"
+                     hidden>
+
+            </div>
+
+
+            <!-- Administrative actions -->
+
+            <form id="complaintActionForm">
+
+                <div id="assignmentFields"
+                     class="action-fields"
+                     hidden>
+
+                    <div class="form-field">
+
+                        <label for="assignDepartment">
+
+                            Assign department
+
+                        </label>
+
+                        <select id="assignDepartment">
+
+                            <option value="">
+
+                                Select department
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-field">
+
+                        <label for="assignPriority">
+
+                            Complaint priority
+
+                        </label>
+
+                        <select id="assignPriority">
+
+                            <option value="low">Low</option>
+
+                            <option value="medium">Medium</option>
+
+                            <option value="high">High</option>
+
+                            <option value="urgent">Urgent</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div id="actionNotesField"
+                     class="form-field"
+                     hidden>
+
+                    <label for="actionNotes">
+
+                        Administrative remarks
+
+                    </label>
+
+                    <textarea id="actionNotes"
+                              rows="4"
+                              maxlength="500"
+                              placeholder="Enter remarks or reason for rejection">
+
+                    </textarea>
+
+                </div>
+
+
+                <p id="actionMessage"
+                   class="action-message"
+                   role="status">
+                </p>
+
+
+                <div class="dialog-actions">
+
+                    <button type="button"
+                            id="rejectComplaintBtn"
+                            class="danger-btn"
+                            hidden>
+
+                        Reject complaint
+
+                    </button>
+
+                    <button type="button"
+                            id="assignComplaintBtn"
+                            class="primary-btn"
+                            hidden>
+
+                        Verify and assign
+
+                    </button>
+
+                    <button type="button"
+                            id="returnComplaintBtn"
+                            class="secondary-btn"
+                            hidden>
+
+                        Return for rework
+
+                    </button>
+
+                    <button type="button"
+                            id="approveResolutionBtn"
+                            class="success-btn"
+                            hidden>
+
+                        Approve resolution
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- Chart.js -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js">
+    </script>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/session.js"></script>
+    <script src="../js/admin-dashboard.js"></script>
+
+</body>
+
+</html>

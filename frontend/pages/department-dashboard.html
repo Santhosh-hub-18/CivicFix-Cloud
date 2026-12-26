@@ -1,0 +1,763 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department Dashboard | CivicFix</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/department-dashboard.css">
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+<header class="dashboard-header">
+
+    <div class="header-left">
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Toggle navigation">
+            <i data-lucide="menu"></i>
+        </button>
+
+        <a href="../index.html" class="dashboard-logo">
+            CivicFix<span>.</span>
+        </a>
+
+        <span class="portal-label">Department Portal</span>
+
+    </div>
+
+    <div class="header-right">
+
+        <button class="notification-button" id="notificationBtn">
+            Notifications
+            (<span id="notificationCount">0</span>)
+        </button>
+
+        <div class="header-separator"></div>
+
+        <button class="profile-button" id="profileBtn">
+
+            <span class="profile-info">
+                <strong id="headerDepartment">Roads Department</strong>
+                <small>Department staff</small>
+            </span>
+
+        </button>
+
+    </div>
+
+</header>
+
+    <div class="department-layout">
+
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar" id="dashboardSidebar">
+
+            <div class="sidebar-heading">WORKSPACE</div>
+
+            <nav class="sidebar-nav">
+
+                <button class="sidebar-link active" data-section="overview">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Overview</span>
+                </button>
+
+                <button class="sidebar-link" data-section="assigned">
+                    <i data-lucide="clipboard-list"></i>
+                    <span>Assigned tasks</span>
+                    <span class="sidebar-count" id="assignedCount">0</span>
+                </button>
+
+                <button class="sidebar-link" data-section="progress">
+                    <i data-lucide="wrench"></i>
+                    <span>In progress</span>
+                </button>
+
+                <button class="sidebar-link" data-section="approval">
+                    <i data-lucide="clock"></i>
+                    <span>Awaiting approval</span>
+                </button>
+
+                <button class="sidebar-link" data-section="rework">
+                    <i data-lucide="rotate-ccw"></i>
+                    <span>Returned tasks</span>
+                </button>
+
+                <button class="sidebar-link" data-section="completed">
+                    <i data-lucide="circle-check"></i>
+                    <span>Completed tasks</span>
+                </button>
+
+                <div class="sidebar-group">MANAGEMENT</div>
+
+                <button class="sidebar-link" data-section="notifications">
+                    <i data-lucide="bell"></i>
+                    <span>Notifications</span>
+                </button>
+
+                <button class="sidebar-link" data-section="performance">
+                    <i data-lucide="chart-column"></i>
+                    <span>Performance</span>
+                </button>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <button class="sidebar-link" data-section="settings">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </button>
+
+                <button class="sidebar-link" id="logoutBtn">
+                    <i data-lucide="log-out"></i>
+                    <span>Sign out</span>
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- Main content -->
+        <main class="dashboard-main">
+
+            <!-- Overview -->
+           
+<!-- Overview -->
+<section class="dashboard-section" id="overviewSection">
+
+    <div class="workspace-breadcrumb">
+        Workspace / Overview
+    </div>
+
+    <div class="page-heading">
+
+        <div>
+            <h1 id="departmentName">Roads Department</h1>
+            <p>Manage assigned complaints and repair activities.</p>
+        </div>
+
+        <div class="date-display">
+            <i data-lucide="calendar-days"></i>
+            <span id="currentDate"></span>
+        </div>
+
+    </div>
+
+    <!-- Flat statistics summary -->
+    <div class="workspace-statistics">
+
+        <div class="workspace-stat">
+            <span>Total tasks</span>
+            <strong id="totalTasks">0</strong>
+        </div>
+
+        <div class="workspace-stat">
+            <span>New assignments</span>
+            <strong id="assignedTasks">0</strong>
+        </div>
+
+        <div class="workspace-stat">
+            <span>In progress</span>
+            <strong id="progressTasks">0</strong>
+        </div>
+
+        <div class="workspace-stat">
+            <span>Awaiting approval</span>
+            <strong id="approvalTasks">0</strong>
+        </div>
+
+        <div class="workspace-stat">
+            <span>Returned tasks</span>
+            <strong id="reworkTasks">0</strong>
+        </div>
+
+        <div class="workspace-stat">
+            <span>Resolved</span>
+            <strong id="completedTasks">0</strong>
+        </div>
+
+    </div>
+
+    <!-- Department work register -->
+    <article class="workspace-section">
+
+        <div class="workspace-section-heading">
+
+            <div>
+                <h2>Department work register</h2>
+                <p>Complaints requiring department action.</p>
+            </div>
+
+            <button class="workspace-text-button"
+                    id="viewAssignedBtn">
+                View assignments
+                <i data-lucide="arrow-right"></i>
+            </button>
+
+        </div>
+
+        <div class="table-wrapper workspace-table">
+
+            <table class="dashboard-table">
+
+                <thead>
+                    <tr>
+                        <th>Complaint ID</th>
+                        <th>Complaint</th>
+                        <th>Location</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="attentionTableBody"></tbody>
+
+            </table>
+
+        </div>
+
+        <p class="empty-state" id="noAttentionTasks" hidden>
+            No tasks require immediate attention.
+        </p>
+
+    </article>
+
+    <!-- Compact workload summary -->
+    <article class="workspace-section">
+
+        <div class="workspace-section-heading">
+            <div>
+                <h2>Workload summary</h2>
+                <p>Distribution of department tasks.</p>
+            </div>
+        </div>
+
+        <div class="workload-track" id="workloadTrack">
+
+            <div class="workload-segment assigned-segment"
+                 id="assignedSegment"></div>
+
+            <div class="workload-segment progress-segment"
+                 id="progressSegment"></div>
+
+            <div class="workload-segment approval-segment"
+                 id="approvalSegment"></div>
+
+            <div class="workload-segment rework-segment"
+                 id="reworkSegment"></div>
+
+            <div class="workload-segment resolved-segment"
+                 id="resolvedSegment"></div>
+
+        </div>
+
+        <div class="workload-legend">
+
+            <span>
+                <i class="legend-dot assigned-segment"></i>
+                Assigned
+            </span>
+
+            <span>
+                <i class="legend-dot progress-segment"></i>
+                In progress
+            </span>
+
+            <span>
+                <i class="legend-dot approval-segment"></i>
+                Awaiting approval
+            </span>
+
+            <span>
+                <i class="legend-dot rework-segment"></i>
+                Returned
+            </span>
+
+            <span>
+                <i class="legend-dot resolved-segment"></i>
+                Resolved
+            </span>
+
+        </div>
+
+    </article>
+
+    <!-- Recent activity -->
+    <article class="workspace-section">
+
+        <div class="workspace-section-heading">
+
+            <div>
+                <h2>Recent updates</h2>
+                <p>Latest department activities.</p>
+            </div>
+
+        </div>
+
+        <div id="recentActivity" class="activity-list"></div>
+
+    </article>
+
+</section>
+
+
+            <!-- Assigned tasks -->
+            <section class="dashboard-section" id="assignedSection" hidden>
+
+                <div class="page-heading">
+                    <div>
+                        <h1>Assigned tasks</h1>
+                        <p>Review new complaints assigned to your department.</p>
+                    </div>
+                </div>
+
+                <article class="dashboard-panel">
+
+                    <div class="table-wrapper">
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr>
+                                    <th>Complaint ID</th>
+                                    <th>Complaint</th>
+                                    <th>Location</th>
+                                    <th>Priority</th>
+                                    <th>Assigned date</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="assignedTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <p class="empty-state" id="noAssignedTasks" hidden>
+                        No new assignments.
+                    </p>
+
+                </article>
+
+            </section>
+
+            <!-- In progress -->
+            <section class="dashboard-section" id="progressSection" hidden>
+
+                <div class="page-heading">
+                    <div>
+                        <h1>In progress</h1>
+                        <p>Update ongoing repair work and submit completed tasks.</p>
+                    </div>
+                </div>
+
+                <article class="dashboard-panel">
+
+                    <div class="table-wrapper">
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr>
+                                    <th>Complaint ID</th>
+                                    <th>Complaint</th>
+                                    <th>Priority</th>
+                                    <th>Last update</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="progressTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <p class="empty-state" id="noProgressTasks" hidden>
+                        No tasks are currently in progress.
+                    </p>
+
+                </article>
+
+            </section>
+
+            <!-- Awaiting approval -->
+            <section class="dashboard-section" id="approvalSection" hidden>
+
+                <div class="page-heading">
+                    <div>
+                        <h1>Awaiting approval</h1>
+                        <p>Completed work submitted for administrator verification.</p>
+                    </div>
+                </div>
+
+                <article class="dashboard-panel">
+
+                    <div class="table-wrapper">
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr>
+                                    <th>Complaint ID</th>
+                                    <th>Complaint</th>
+                                    <th>Submitted date</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="approvalTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <p class="empty-state" id="noApprovalTasks" hidden>
+                        No tasks awaiting approval.
+                    </p>
+
+                </article>
+
+            </section>
+
+            <!-- Returned tasks -->
+            <section class="dashboard-section" id="reworkSection" hidden>
+
+                <div class="page-heading">
+                    <div>
+                        <h1>Returned tasks</h1>
+                        <p>Review administrator feedback and perform additional repairs.</p>
+                    </div>
+                </div>
+
+                <article class="dashboard-panel">
+
+                    <div class="table-wrapper">
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr>
+                                    <th>Complaint ID</th>
+                                    <th>Complaint</th>
+                                    <th>Return reason</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="reworkTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <p class="empty-state" id="noReworkTasks" hidden>
+                        No returned tasks.
+                    </p>
+
+                </article>
+
+            </section>
+
+            <!-- Completed tasks -->
+            <section class="dashboard-section" id="completedSection" hidden>
+
+                <div class="page-heading">
+                    <div>
+                        <h1>Completed tasks</h1>
+                        <p>View complaints resolved and approved by the administrator.</p>
+                    </div>
+                </div>
+
+                <article class="dashboard-panel">
+
+                    <div class="table-wrapper">
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr>
+                                    <th>Complaint ID</th>
+                                    <th>Complaint</th>
+                                    <th>Location</th>
+                                    <th>Resolved date</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="completedTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <p class="empty-state" id="noCompletedTasks" hidden>
+                        No completed tasks.
+                    </p>
+
+                </article>
+
+            </section>
+
+            <!-- Notifications -->
+            <section class="dashboard-section" id="notificationsSection" hidden>
+
+                <div class="page-heading">
+                    <div>
+                        <h1>Notifications</h1>
+                        <p>Assignments, approval results and administrator updates.</p>
+                    </div>
+
+                    <button class="secondary-button" id="markAllRead">
+                        <i data-lucide="check-check"></i>
+                        Mark all as read
+                    </button>
+                </div>
+
+                <article class="dashboard-panel">
+                    <div id="notificationList" class="notification-list"></div>
+                </article>
+
+            </section>
+
+            <!-- Performance -->
+            <section class="dashboard-section" id="performanceSection" hidden>
+
+                <div class="page-heading">
+                    <div>
+                        <h1>Department performance</h1>
+                        <p>Monitor workload and resolution efficiency.</p>
+                    </div>
+                </div>
+
+                <div class="performance-grid">
+
+                    <article class="stat-card">
+                        <span>Resolution rate</span>
+                        <h2 id="resolutionRate">0%</h2>
+                        <p>Resolved tasks / Total tasks</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>Active workload</span>
+                        <h2 id="activeWorkload">0</h2>
+                        <p>Tasks requiring department action</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>Pending approval</span>
+                        <h2 id="pendingApprovalRate">0%</h2>
+                        <p>Share of total tasks</p>
+                    </article>
+
+                </div>
+
+                <article class="dashboard-panel">
+                    <div class="panel-heading">
+                        <h2>Workload analysis</h2>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- Settings -->
+            <section class="dashboard-section" id="settingsSection" hidden>
+
+                <div class="page-heading">
+                    <div>
+                        <h1>Department settings</h1>
+                        <p>View department account information.</p>
+                    </div>
+                </div>
+
+                <article class="dashboard-panel settings-panel">
+
+                    <h2>Department information</h2>
+
+                    <div class="settings-field">
+                        <label for="settingsDepartment">Department name</label>
+                        <input id="settingsDepartment"
+                               type="text"
+                               value="Roads Department"
+                               readonly>
+                    </div>
+
+                    <div class="settings-field">
+                        <label for="settingsRole">Account role</label>
+                        <input id="settingsRole"
+                               type="text"
+                               value="Department Staff"
+                               readonly>
+                    </div>
+
+                    <div class="settings-field">
+                        <label for="settingsEmail">Department email</label>
+                        <input id="settingsEmail"
+                               type="email"
+                               value="roads@example.com"
+                               readonly>
+                    </div>
+
+                    <p class="muted-text">
+                        Department account changes are managed by the administrator.
+                    </p>
+
+                </article>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                CivicFix &copy; 2026. Independent civic infrastructure project.
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- Complaint details dialog -->
+    <dialog class="task-dialog" id="taskDialog">
+
+        <div class="dialog-header">
+            <div>
+                <span class="eyebrow" id="dialogComplaintId"></span>
+                <h2 id="dialogTitle">Complaint details</h2>
+            </div>
+
+            <button type="button" class="close-button" id="closeDialog"
+                    aria-label="Close complaint details">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <div class="dialog-body">
+
+            <div class="complaint-details-grid">
+
+                <div>
+                    <span>Category</span>
+                    <strong id="dialogCategory"></strong>
+                </div>
+
+                <div>
+                    <span>Location</span>
+                    <strong id="dialogLocation"></strong>
+                </div>
+
+                <div>
+                    <span>Priority</span>
+                    <strong id="dialogPriority"></strong>
+                </div>
+
+                <div>
+                    <span>Status</span>
+                    <strong id="dialogStatus"></strong>
+                </div>
+
+            </div>
+
+            <div class="detail-block">
+                <h3>Complaint description</h3>
+                <p id="dialogDescription"></p>
+            </div>
+
+            <div class="detail-block">
+                <h3>Reported evidence</h3>
+                <img id="dialogImage" class="evidence-image"
+                     alt="Reported infrastructure issue" hidden>
+                <p id="noEvidence" hidden>No photograph available.</p>
+            </div>
+
+            <div class="detail-block" id="returnReasonSection" hidden>
+                <h3>Administrator feedback</h3>
+                <p id="returnReason"></p>
+            </div>
+
+            <div class="detail-block">
+                <h3>Latest work update</h3>
+                <p id="latestUpdate"></p>
+            </div>
+
+            <div class="detail-block" id="completionDetailsSection" hidden>
+                <h3>Submitted completion details</h3>
+                <p id="submittedNotes"></p>
+                <img id="submittedEvidence" class="evidence-image"
+                     alt="Completed repair evidence" hidden>
+            </div>
+
+            <!-- Department actions -->
+            <form id="taskActionForm">
+
+                <div class="form-field" id="progressUpdateField" hidden>
+                    <label for="progressUpdate">Progress update</label>
+                    <textarea id="progressUpdate"
+                              rows="4"
+                              maxlength="1000"
+                              placeholder="Describe the current repair progress..."></textarea>
+                </div>
+
+                <div id="completionFields" hidden>
+
+                    <div class="form-field">
+                        <label for="completionNotes">Completion notes</label>
+                        <textarea id="completionNotes"
+                                  rows="4"
+                                  maxlength="1000"
+                                  placeholder="Describe the completed repair work..."></textarea>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="completionEvidence">Completion evidence</label>
+
+                        <input type="file"
+                               id="completionEvidence"
+                               accept="image/jpeg,image/png">
+
+                        <small>JPG or PNG. Maximum 5 MB.</small>
+
+                        <img id="evidencePreview"
+                             class="evidence-image"
+                             alt="Completion evidence preview"
+                             hidden>
+                    </div>
+
+                </div>
+
+                <p id="actionMessage" class="action-message" role="status"></p>
+
+                <div class="dialog-actions">
+
+                    <button type="button"
+                            class="primary-button"
+                            id="startWorkBtn" hidden>
+                        <i data-lucide="play"></i>
+                        Start work
+                    </button>
+
+                    <button type="button"
+                            class="secondary-button"
+                            id="updateProgressBtn" hidden>
+                        <i data-lucide="refresh-cw"></i>
+                        Update progress
+                    </button>
+
+                    <button type="button"
+                            class="primary-button"
+                            id="submitCompletionBtn" hidden>
+                        <i data-lucide="send"></i>
+                        Submit for approval
+                    </button>
+
+                    <button type="button"
+                            class="primary-button"
+                            id="resumeWorkBtn" hidden>
+                        <i data-lucide="rotate-ccw"></i>
+                        Resume work
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </dialog>
+
+    <!-- External libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/session.js"></script>
+    <script src="../js/department-dashboard.js"></script>
+
+</body>
+</html>
